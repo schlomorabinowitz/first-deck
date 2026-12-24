@@ -47,4 +47,4 @@ Every deck and photo belongs to the person or company that made it. This table s
 | Tiny Apple IIe | Adafruit | [Adafruit Learn](https://learn.adafruit.com/apple-iie-fruit-jam-enclosure) |  |
 | Tiny Mac Classic | Adafruit | [Adafruit Learn](https://learn.adafruit.com/mac-classic-fruit-jam) |  |
 
-Fonts: Bagel Fat One and Familjen Grotesk, both under the SIL Open Font License.
+Fonts: Bagel Fat One, Tektur and Familjen Grotesk, all under the SIL Open Font License.
