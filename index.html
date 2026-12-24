@@ -74,19 +74,21 @@ footer{max-width:760px;margin:30px auto 0;padding:0 20px;text-align:center;font-
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{body{background:#fff;padding:0}.task,.noprint,.stage{display:none!important}.below{display:block}.win{box-shadow:none}}
 /* text-drawn boxes: square corners, double dashed frame */
-.win{position:relative;border-radius:0;box-shadow:none;border:2px dashed #553880;padding:18px 20px}
-.win::before{content:"";position:absolute;inset:4px;border:1px dashed #3a8450;pointer-events:none}
-.orn{font:12px/9px ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace;text-align:center;white-space:pre;overflow:hidden;user-select:none;-webkit-user-select:none;padding:3px 0}.orn i{display:block;font-style:normal;color:#a97708}.orn i:nth-child(2){color:#7f5bb0}.orn i:nth-child(3){color:#d2554b}
-.bar{font-family:"Tektur","Familjen Grotesk",sans-serif;font-weight:500;font-size:16px;color:var(--ink);text-align:center;padding:8px 0 12px}.bar span{font-family:ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace;color:#3a8450}
+/* putty beige inside; five frame layers from the outside in: indigo, sand, purple, ochre, green */
+.win{--putty:#e6dcc4;--pale:#f3ecdb;--l1:#2a2352;--l2:#5a3a92;--l3:#855800;--l4:#22643a;--l5:#a8352b;--well:var(--pale);--line:#b9ab88;--soft:#474d52;--blue:#17557a;
+position:relative;background:var(--putty);border-radius:0;border:3px dashed var(--l2);box-shadow:0 0 0 4px #cbbb93,0 0 0 8px var(--l1);margin:8px;padding:32px 34px}
+.win::before,.win::after{content:"";position:absolute;pointer-events:none}.win::before{inset:4px;border:4px double var(--l3)}.win::after{inset:12px;border:2px dashed var(--l4)}
+.orn{font:700 14px/10px ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace;text-align:center;white-space:pre;overflow:hidden;user-select:none;-webkit-user-select:none;padding:4px 0}.orn i{display:block;font-style:normal;color:var(--l3)}.orn i:nth-child(2){color:var(--l2)}.orn i:nth-child(3){color:var(--l5)}.orn i:nth-child(4){color:var(--l4)}.orn i:nth-child(5){color:var(--l1)}
+.bar{font-family:"Tektur","Familjen Grotesk",sans-serif;font-weight:500;font-size:16px;color:var(--ink);text-align:center;padding:8px 0 12px}.bar span{font-family:ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace;font-weight:700;color:var(--l4)}
 .pic,.strip div,.stamp,.warn,.credit,.cost,#parts,.steps i,.list input,.opts button::before{border-radius:0}
-.pic{border:1px dashed var(--ink)}.stamp{left:0;bottom:0;padding:5px 12px}
-.credit{margin:12px 0 10px}.credit,#parts{border:1px dashed #7d8890}#parts{margin:0!important}.warn{border:1px dashed #b8442f}
-.cost{border:1px dashed var(--brown)}.in{padding:10px 10px 14px}
-.win button,.chips button{border-radius:0;border:1px dashed var(--ink)}.win button.go{border:0;outline:1px dashed var(--ink);outline-offset:3px;margin:4px}.win button.go:focus-visible{outline:3px solid var(--blue)}
-.win button:disabled{border-color:#7d8890}
-ul.why{list-style:none;padding:0}.why li{padding-left:24px;position:relative}.why li::before{content:"+";position:absolute;left:4px;font:700 17px/1.5 ui-monospace,Menlo,Consolas,monospace;color:#3a8450}
-.list li+li{border-top:1px dashed #7d8890}
-@media(max-width:600px){.win{padding:14px 13px}}
+.pic{border:3px double var(--l1)}.stamp{left:0;bottom:0;padding:5px 12px}
+.credit{margin:12px 0 10px}.credit,#parts{border:2px dashed #7b6b45}#parts{margin:0!important}.warn{background:#f6d9c4;border:2px dashed var(--l5)}
+.cost{background:#ffd60a;color:var(--ink);border:2px dashed var(--ink)}.in{padding:10px 10px 14px}
+.win button,.chips button{border-radius:0;border:2px dashed var(--ink);background:#f3ecdb}.win button.go{background:var(--ink)}.win [data-go=next]:not(:disabled),.chips [aria-pressed=true]{background:var(--ink)}.opts button[aria-pressed=true]{background:#cfe3ea}.win button.go{border:0;outline:2px dashed var(--ink);outline-offset:3px;margin:5px}.win button.go:focus-visible{outline:3px solid var(--blue)}
+.win button:disabled{border-color:#7b6b45;background:var(--putty);color:#5a5a52}
+ul.why{list-style:none;padding:0}.why li{padding-left:24px;position:relative}.why li::before{content:"+";position:absolute;left:4px;font:700 17px/1.5 ui-monospace,Menlo,Consolas,monospace;color:var(--l4)}
+.list li+li{border-top:2px dashed #b9ab88}.list input{background:#fffaf0;border-color:var(--ink)}.steps i:not(.on){background:#a89a76}.stamp{background:var(--pale)}
+@media(max-width:600px){.win{padding:24px 22px;margin:8px 0}.in{padding:8px 2px 10px}.orn{font-size:12px;line-height:9px}}
 </style></head><body>
 <nav class="task noprint"><button class="brand" data-go="start">First Deck</button><button data-go="decks">All decks</button><span id="stat" role="status"></span></nav>
 <main id="app" tabindex="-1" style="outline:0"></main>
@@ -165,8 +167,8 @@ const ext=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
 const credit=b=>`<div class="credit"><p>Made by <b>${b.by}</b></p><p>Our details come from ${ext(b.url,`${b.by}'s page on ${b.src}`)}</p>${b.via?`<p>Found through ${b.via[1]?ext(b.via[1],b.via[0]):b.via[0]}</p>`:''}</div>`;
 const credit2=b=>['Hackaday','Yanko Design','Maker Shed'].includes(b.src)?credit(b).replace(`${b.by}'s page on ${b.src}`,`the ${b.src} page about it`):credit(b);
 // box ornaments, drawn with text characters
-const orn=(a,b,c)=>`<div class="orn" aria-hidden="true"><i>${a}</i><i>${b}</i><i>${c}</i></div>`,L1='═╌═╌══════════════╌═╌═',L2='╌'.repeat(18);
-const win=(t,b,c='')=>`<section class="win ${c}">${orn(`╔${L1}╗`,`┌${L2}┐`,`╚${L1}╝`)}<div class="bar"><span aria-hidden="true">╟╌</span> ${t} <span aria-hidden="true">╌╢</span></div>${b}${orn(`╔${L1}╗`,`└${L2}┘`,`╚${L1}╝`)}</section>`;
+const L1='═╌═╌══════════════╌═╌═',L2='─'.repeat(18),L3='╌'.repeat(14),orn=`<div class="orn" aria-hidden="true">${[`╔${L1}╗`,`┌${L2}┐`,`╞${L3}╡`,`└${L2}┘`,`╚${L1}╝`].map(x=>`<i>${x}</i>`).join('')}</div>`;
+const win=(t,b,c='')=>`<section class="win ${c}">${orn}<div class="bar"><span aria-hidden="true">╠═╌</span> ${t} <span aria-hidden="true">╌═╣</span></div>${b}${orn}</section>`;
 const live=()=>rank(A).filter(r=>!r.m.length);
 function side(){const r=rank(A),l=live(),t=r[0].b;return win(t.name,`${pic(t)}<div class="cap"><b>${t.line}</b><span>${t.cost}</span></div><div class="strip">${B.map(b=>`<div class="${l.some(x=>x.b===b)?'':'out'}">${ART[b.id]}</div>`).join('')}</div>`)}
 function start(){return `<section class="hero"><h1 aria-label="Let's find your first cyberdeck.">Let's find your first<span class="keys" aria-hidden="true">${[...'cyberdeck'].map((c,i)=>`${i===5?'<b></b>':''}<i data-k="${c}" data-n="${i}">${c}</i>`).join('')}</span></h1><p>A cyberdeck, or deck, is a small computer you build yourself. What makes them exciting is that they can have many uses for both fun and apocalypse survival!</p><p>Need it off the grid? You can build that! Want one to play homebrew music programs? You can build that! Want one to have your own personal thingamabob? <span style="white-space:nowrap">YOU CAN BUILD THAT!</span></p><p>It starts with just answering four questions and choose one you can finish, with the parts list given to you.</p><button class="go" data-go="q">Start</button><button class="link" data-go="decks">Just show me the decks</button><div class="float">${['tackle','hackberry','iie','madhias','pigo','whale'].map(by).map(b=>`<button data-d="${b.id}" aria-label="${b.name}, photo by ${b.by}" title="${b.name}, photo by ${b.by}">${ART[b.id]}</button>`).join('')}</div></section>`}
