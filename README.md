@@ -1,0 +1,50 @@
+# First Deck
+
+Find your first deck: a small computer you build yourself. Answer four questions and get one you can finish, with the parts list.
+
+This is an early draft, shared for opinions. Open an issue to tell us what you think.
+
+## Whose decks these are
+
+Every deck and photo belongs to the person or company that made it. This table says who, and where our details came from. If one is yours and you want it changed or taken down, open an issue.
+
+| Deck | Made by | Our source | Found through |
+|---|---|---|---|
+| Cardputer Mesh Kit | M5Stack | [M5Stack docs](https://docs.m5stack.com/en/core/Cardputer_Mesh_Kit) | [Atomic Creations](https://atomiccreations.co/blogs/news/how-to-build-a-cyberdeck) |
+| MicroGroove | lebiro.studio | [GitHub](https://github.com/matoslav/MicroGroove) | [BuildDeck](https://www.builddeck.dev/builds/microgroove/) |
+| SimpleDeck | pgattic | [GitHub](https://github.com/pgattic/simpledeck) | [BuildDeck](https://www.builddeck.dev/builds/simpledeck/) |
+| Bumble Berry Pi | samcervantes | [GitHub](https://github.com/samcervantes/bumble-berry-pi) |  |
+| HackberryPi CM5 | Zitao | [GitHub](https://github.com/ZitaoTech/HackberryPiCM5) |  |
+| The Pelican Deck | cubzzy | [GitHub](https://github.com/cubzzy/cyberdeck) |  |
+| Pi 5 Handheld | MadHias | [MakerWorld](https://makerworld.com/en/models/2599635-raspberry-pi5-cyberdeck) | Adafruit blog |
+| Pocket Music Workstation | chrisicksix | [MakerWorld](https://makerworld.com/en/models/1440390-cyberdeck-raspberry-pi-4-5) |  |
+| Mini Linux Laptop | ndj-print | [MakerWorld](https://makerworld.com/en/models/2896724-raspberry-pi-cyberdeck-5-inch-touch-display-2) |  |
+| Foldable Pi 5 Deck | ndj-print | [MakerWorld](https://makerworld.com/en/models/2684140-raspberry-pi-5-foldable-cyberdeck-3-5-camera) |  |
+| Clamshell Toolbox | Hassledzebra | [MakerWorld](https://makerworld.com/en/models/3636353-pi-4b-clamshell-cyberdeck-3-5-touchscreen) |  |
+| CyberDesk 7 | carlchanhm | [MakerWorld](https://makerworld.com/en/models/2744915-cyberdesk-cyberdeck-rpi4-5-7-lcd-x1-mini-kb) |  |
+| Box of Scraps Deck | ALX | [Hackaday](https://hackaday.com/2020/06/07/build-this-cyberdeck-in-a-cave-with-a-box-of-scraps/) |  |
+| Pixel Palmtop | AKA.Andyroo | [MakerWorld](https://makerworld.com/en/models/1726422-pixel-3a-palmtop-cyberdeck) |  |
+| Hunter Deck | dasn3st | [MakerWorld](https://makerworld.com/en/models/3279872-pixel-6a-cyberdeck-with-rii-k06-keyboard) |  |
+| Off-Grid Phone Deck | 3DPDLV | [MakerWorld](https://makerworld.com/en/models/3629234-cyberdeck-a35-portable-off-grid-computer) |  |
+| FI3LD DECK | Cyber-Deck Technologies | [MakerWorld](https://makerworld.com/en/models/3679118-fi3ld-deck-for-tcl-k33-5g-keyboard-cyberdeck) |  |
+| Phone-i4 | n0xa | [GitHub](https://github.com/n0xa/Phone-i4-Cyberdeck) |  |
+| Tackle Box Deck | ETA Prime | [Yanko Design](https://www.yankodesign.com/2026/09/22/turn-your-old-galaxy-phone-into-a-weatherproof-cyberdeck-for-under-100/) |  |
+| Old Phone Laptop | D. Andalananto | [MakerWorld](https://makerworld.com/en/models/3486438-diy-mini-laptop-3d-printed-phone-case) |  |
+| Lapdock | Dragonx | [MakerWorld](https://makerworld.com/en/models/3103245-lapdock) |  |
+| WriterDeck X4 | owlbear | [MakerWorld](https://makerworld.com/en/models/3329343-writerdeck-x4) |  |
+| WriterDeck Sticky | goat | [MakerWorld](https://makerworld.com/en/models/3469467-writerdeck-remixed-for-seeed-sticky) |  |
+| Whale Writer | shmimel | [GitHub](https://github.com/shmimel/whale-writer) | [MakerWorld](https://makerworld.com/en/models/3133989-whale-writer) |
+| Writerdeck Lite | Fox &amp; Train | [MakerWorld](https://makerworld.com/en/models/3846039-writerdeck-lite-custom-device-fit-on-request) |  |
+| Zerowriter Ink+ | Zerowriter | [Zerowriter](https://zerowriter.ink/products/zerowriter-ink) |  |
+| GLIDE Synth | CHARL3X | [GitHub](https://github.com/CHARL3X/GLIDE-Synth-Cardputer-ADV) |  |
+| Zynthian V5.1 Kit | Zynthian | [Zynthian shop](https://shop.zynthian.org/) |  |
+| PiGo | daviel | [Tindie](https://www.tindie.com/products/daviel/pigo-handheld-raspberry-pi-gaming-console/) | [MakerWorld](https://makerworld.com/en/models/2778781-pigo-handheld-raspberry-pi-gaming-console) |
+| Steam Deck Laptop | glaucon1984 | [MakerWorld](https://makerworld.com/en/models/1864755-steam-deck-keyboard-case) |  |
+| Thumby | TinyCircuits | [Maker Shed](https://www.makershed.com/products/thumby-the-tiny-playable-programmable-keychain) |  |
+| T-Deck Plus | LILYGO | [LILYGO shop](https://lilygo.cc/products/t-deck-plus-meshtastic) |  |
+| Chatter 2.0 | CircuitMess | [CircuitMess](https://www.circuitmess.com/products/chatter-2-0) |  |
+| Fruit Jam Kit | Adafruit | [Adafruit](https://www.adafruit.com/product/6429) |  |
+| Tiny Apple IIe | Adafruit | [Adafruit Learn](https://learn.adafruit.com/apple-iie-fruit-jam-enclosure) |  |
+| Tiny Mac Classic | Adafruit | [Adafruit Learn](https://learn.adafruit.com/mac-classic-fruit-jam) |  |
+
+Fonts: Bagel Fat One and Familjen Grotesk, both under the SIL Open Font License.
