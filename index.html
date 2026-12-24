@@ -129,6 +129,18 @@ ul.why{list-style:none;padding:0}.why li{padding-left:24px;position:relative}.wh
 /* the lit screen: fills exactly to the middle of its typed frame */
 .mach{isolation:isolate}.mach .glass{z-index:-1;background:#124e8a;left:19.7%;top:7.6%;width:60.6%;height:58.7%}
 @media(max-width:820px){.mach .glass{left:20.67%;top:8.6%;width:58.65%;height:58.6%}}
+/* the buttons are solid, rounded keycaps, as they were before the machine */
+.mach .keys u,.mach .startkey u,.mach .space u{display:none}
+.mach .keys i,.mach .startkey,.mach .space{overflow:visible;outline:0;font-size:4.55cqw;border-radius:.24em;box-shadow:inset 0 .05em 0 rgba(255,255,255,.4),0 .11em 0 var(--d),0 .2em .24em rgba(0,10,30,.45);transition:transform .08s,box-shadow .08s,filter .08s;touch-action:manipulation}
+.mach .keys i{height:1.27em;aspect-ratio:auto;top:70.1%;user-select:none;-webkit-user-select:none}
+.mach .keys i em,.mach .startkey em,.mach .space em{font:400 1em/1 "Bagel Fat One",system-ui,sans-serif;padding-bottom:.06em}
+.keys i:nth-of-type(1){--c:#d2554b;--d:#97332b}.keys i:nth-of-type(2),.keys i:nth-of-type(7){--c:#a97708;--d:#744f00}.keys i:nth-of-type(3),.keys i:nth-of-type(8){--c:#3a8450;--d:#235634}.keys i:nth-of-type(4),.keys i:nth-of-type(9){--c:#7f5bb0;--d:#553880}.keys i:nth-of-type(5){--c:#2f7488;--d:#1c4e5d}.keys i:nth-of-type(6){--c:#c4527f;--d:#8a3155}
+.mach .startkey{--d:#b08a00;height:1.27em;aspect-ratio:auto;top:70.1%;animation-name:swapk}.mach .startkey em{font-size:.62em}.mach .startkey s{display:none}@keyframes swapk{50%{background:#28ece2;--d:#0d8f8a}}
+.mach .space{--d:#a3946a;height:1.1em;aspect-ratio:auto;top:85%}.mach .space em{font-size:.5em}
+.mach .startkey:hover:not(:disabled),.mach .space:hover:not(:disabled){box-shadow:inset 0 .05em 0 rgba(255,255,255,.4),0 .11em 0 var(--d),0 .2em .24em rgba(0,10,30,.45)}
+.mach .keys i:active,.mach .keys i.dn,.mach .startkey:active:not(:disabled),.mach .space:active:not(:disabled){transform:translateY(.09em);filter:none;box-shadow:inset 0 .05em 0 rgba(255,255,255,.4),0 .02em 0 var(--d)}
+@media(max-width:820px){.mach .startkey em{font-size:.58em}.mach .space em{font-size:.52em}}
+@media(prefers-reduced-motion:reduce){.mach .startkey{animation:none}}
 </style></head><body>
 <nav class="task noprint"><button class="brand" data-go="start">First Deck</button><button data-go="decks">All decks</button><span id="stat" role="status"></span></nav>
 <main id="app" tabindex="-1" style="outline:0"></main>
