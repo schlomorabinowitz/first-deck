@@ -57,10 +57,10 @@ ul.why{padding-left:22px;margin:14px 0}.why li{margin:5px 0}
 .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:20px 0 30px}.chips [aria-pressed=true]{background:var(--ink);color:#fff}.credit{background:var(--well);border-radius:18px;margin:8px 6px 4px;padding:12px 16px}.credit p{margin:3px 0}
 footer{max-width:760px;margin:30px auto 0;padding:0 20px;text-align:center;font-size:15px;color:var(--soft)}
 .hero{text-align:center;padding:22px 0 0}.hero h1{font-size:clamp(46px,8.4vw,104px);line-height:1}
-.keys{display:flex;justify-content:center;gap:.1em;margin-top:.2em}
+.keys{display:flex;flex-wrap:wrap;justify-content:center;gap:.1em;margin-top:.24em;font-size:min(.8em,7.4vw)}.keys b{display:none}
 .keys i{font-style:normal;width:1.16em;height:1.12em;display:grid;place-items:center;color:#fff;background:var(--c);border-radius:.24em;box-shadow:inset 0 .05em 0 rgba(255,255,255,.4),0 .11em 0 var(--d),0 .2em .24em rgba(24,70,96,.28);transition:transform .08s,box-shadow .08s;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation;padding-bottom:.06em}
 .keys i:active,.keys i.dn{transform:translateY(.09em);box-shadow:inset 0 .05em 0 rgba(255,255,255,.4),0 .02em 0 var(--d)}
-.keys i:nth-child(1){--c:#d2554b;--d:#97332b}.keys i:nth-child(2){--c:#a97708;--d:#744f00}.keys i:nth-child(3){--c:#3a8450;--d:#235634}.keys i:nth-child(4){--c:#7f5bb0;--d:#553880}
+.keys i:nth-of-type(1){--c:#d2554b;--d:#97332b}.keys i:nth-of-type(2){--c:#a97708;--d:#744f00}.keys i:nth-of-type(3){--c:#3a8450;--d:#235634}.keys i:nth-of-type(4){--c:#7f5bb0;--d:#553880}.keys i:nth-of-type(5){--c:#2f7488;--d:#1c4e5d}.keys i:nth-of-type(6){--c:#c4527f;--d:#8a3155}.keys i:nth-of-type(7){--c:#a97708;--d:#744f00}.keys i:nth-of-type(8){--c:#3a8450;--d:#235634}.keys i:nth-of-type(9){--c:#7f5bb0;--d:#553880}
 .task .brand{font-size:20px}.hero p{max-width:33em;margin:34px auto 24px;font-size:19px}
 .hero .link{display:block;margin:10px auto 0}
 .float{display:grid;grid-template-columns:repeat(6,1fr);gap:0;max-width:1120px;margin:44px auto 0;padding:0 14px 30px}
@@ -68,6 +68,7 @@ footer{max-width:760px;margin:30px auto 0;padding:0 20px;text-align:center;font-
 .float button:hover:not(:disabled),.float button:focus-visible{transform:translateY(calc(var(--y) - 8px));z-index:2}
 .float img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:20px}
 .float button:nth-child(1){--y:26px;--r:-7deg}.float button:nth-child(2){--y:-4px;--r:4deg}.float button:nth-child(3){--y:22px;--r:-3deg}.float button:nth-child(4){--y:-6px;--r:5deg}.float button:nth-child(5){--y:24px;--r:-5deg}.float button:nth-child(6){--y:4px;--r:7deg}
+@media(max-width:600px){.keys{font-size:1em;gap:.18em .1em}.keys b{display:block;flex-basis:100%;height:0}}
 @media(max-width:820px){.reel{grid-template-columns:1fr}.reel article:nth-child(n){margin:0}.stage,.below{grid-template-columns:1fr}main{padding:20px 12px}.task{position:static}.task span{display:none}.stage.q .cap,.stage.q .stamp,.stage.q>.win:first-child .bar{display:none}.stage.q .pic img{height:170px;object-fit:cover}.in{padding:8px 10px 12px}.float{grid-template-columns:repeat(3,1fr);row-gap:22px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{body{background:#fff;padding:0}.task,.noprint,.stage{display:none!important}.below{display:block}.win{box-shadow:none}}
@@ -151,7 +152,7 @@ const credit2=b=>['Hackaday','Yanko Design','Maker Shed'].includes(b.src)?credit
 const win=(t,b,c='')=>`<section class="win ${c}"><div class="bar">${t}</div>${b}</section>`;
 const live=()=>rank(A).filter(r=>!r.m.length);
 function side(){const r=rank(A),l=live(),t=r[0].b;return win(t.name,`${pic(t)}<div class="cap"><b>${t.line}</b><span>${t.cost}</span></div><div class="strip">${B.map(b=>`<div class="${l.some(x=>x.b===b)?'':'out'}">${ART[b.id]}</div>`).join('')}</div>`)}
-function start(){return `<section class="hero"><h1 aria-label="Let's find your first deck.">Let's find your first<span class="keys" aria-hidden="true">${[...'deck'].map(c=>`<i data-k="${c}">${c}</i>`).join('')}</span></h1><p>A deck is a small computer you build yourself. Answer four questions and get one you can finish, with the parts list.</p><button class="go" data-go="q">Start</button><button class="link" data-go="decks">Just show me the decks</button><div class="float">${['tackle','hackberry','iie','madhias','pigo','whale'].map(by).map(b=>`<button data-d="${b.id}" aria-label="${b.name}, photo by ${b.by}" title="${b.name}, photo by ${b.by}">${ART[b.id]}</button>`).join('')}</div></section>`}
+function start(){return `<section class="hero"><h1 aria-label="Let's find your first cyberdeck.">Let's find your first<span class="keys" aria-hidden="true">${[...'cyberdeck'].map((c,i)=>`${i===5?'<b></b>':''}<i data-k="${c}" data-n="${i}">${c}</i>`).join('')}</span></h1><p>A cyberdeck, or deck, is a small computer you build yourself. Answer four questions and get one you can finish, with the parts list.</p><button class="go" data-go="q">Start</button><button class="link" data-go="decks">Just show me the decks</button><div class="float">${['tackle','hackberry','iie','madhias','pigo','whale'].map(by).map(b=>`<button data-d="${b.id}" aria-label="${b.name}, photo by ${b.by}" title="${b.name}, photo by ${b.by}">${ART[b.id]}</button>`).join('')}</div></section>`}
 function quiz(){const q=Q[step],v=A[q.k],n=live().length,has=q.k==='own'||(q.multi?(v||[]).length>0:v!==undefined);return `<div class="stage q">${side()}${win(`Question ${step+1} of 4`,`<div class="in"><div class="steps" aria-hidden="true">${Q.map((_,i)=>`<i class="${i<=step?'on':''}"></i>`).join('')}</div><h2>${q.t}</h2><p>${q.s}</p><div class="opts">${q.o.map((o,i)=>`<button data-a="${i}" aria-pressed="${q.multi?(v||[]).includes(o[0]):v===o[0]}">${o[1]}${o[2]?`<small>${o[2]}</small>`:''}</button>`).join('')}</div><p aria-live="polite">${n?`<b>${n} ${n===1?'deck fits':'decks fit'} so far.</b>`:'<b>No exact fit.</b> We will show the closest one.'}</p><div class="foot"><button data-go="back">Back</button><button data-go="next" ${has?'':'disabled'}>${step===3?'Show my deck':q.k==='own'&&!(v||[]).length?'None of these':'Next'}</button></div></div>`)}</div>`}
 const UN={write:'writing',text:'off-grid texting',music:'music',games:'old games',learn:'learning Linux and networks',carry:'carrying around'};
 const lst=(x,w)=>x.map(k=>UN[k]).join(', ').replace(/, ([^,]*)$/,` ${w} $1`);
@@ -188,19 +189,26 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  else if(d.f!==undefined){flt=d.f;draw(false);app.querySelector(`[data-f="${d.f}"]`).focus({preventScroll:true})}
  else if(d.a!==undefined){const q=Q[step],v=q.o[d.a][0];if(q.multi){const o=(A[q.k]||[]).filter(x=>v==='any'?x===v:x!=='any');A[q.k]=o.includes(v)?o.filter(x=>x!==v):[...o,v]}else A[q.k]=v;draw(false);app.querySelector(`[data-a="${d.a}"]`).focus({preventScroll:true})}});
 document.addEventListener('change',e=>{if(e.target.dataset.t!==undefined){ticks[cur][e.target.dataset.t]=e.target.checked;total()}});
-/* key sounds: D, E and C play their own notes, K is a bubble pop. All made in the browser, no sound files */
+/* key sounds: nine keys, nine sounds, so typing the word plays a tune. All made in the browser, no sound files */
 function voice(c,k,t){const out=c.createGain();out.gain.value=.5;out.connect(c.destination);
- const osc=(type,f,peak,len,f2)=>{const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+.12);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g).connect(out);o.start(t);o.stop(t+len+.02)};
+ const osc=(type,f,peak,len,f2,at=0)=>{const t0=t+at;const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t0);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t0+.12);g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(peak,t0+.006);g.gain.exponentialRampToValueAtTime(.0001,t0+len);o.connect(g).connect(out);o.start(t0);o.stop(t0+len+.02)};
  osc('square',2400,.05,.018);
- if(k==='d'){osc('triangle',587.33,.7,.5);osc('sine',1174.66,.18,.25)}
- if(k==='e'){osc('square',659.25,.2,.3);osc('sine',659.25,.3,.35)}
- if(k==='c'){osc('sine',523.25,.7,.9);osc('sine',2093,.16,.5)}
- if(k==='k')osc('sine',392,.8,.2,1568)}
+ const n=+k;
+ if(n===1){osc('sawtooth',392,.16,.22);osc('triangle',392,.35,.3)}
+ if(n===2){osc('sine',196,.9,.28,98);osc('triangle',196,.3,.12)}
+ if(n===4){for(const j of[0,.05,.1])osc('square',880,.42,.06,0,j)}
+ if(n===7){osc('sine',1046.5,.55,.8);osc('sine',4186,.1,.35)}
+ if(n===6){osc('square',1318.5,.13,.25);osc('sine',1318.5,.25,.3)}
+ if(n===5){osc('triangle',587.33,.7,.5);osc('sine',1174.66,.18,.25)}
+ if(n===3){osc('square',659.25,.2,.3);osc('sine',659.25,.3,.35)}
+ if(n===0){osc('sine',523.25,.7,.9);osc('sine',2093,.16,.5)}
+ if(n===8)osc('sine',392,.8,.2,1568)}
 let AC;function play(k){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const go=()=>voice(AC,k,AC.currentTime+.005);AC.state==='running'?go():AC.resume().then(go)}catch(e){}}
+const turn={};
 const keyOf=e=>e.target.closest&&e.target.closest('.keys i');
-document.addEventListener('pointerdown',e=>{const k=keyOf(e);if(k&&e.pointerType==='mouse'&&e.button===0)play(k.dataset.k);document.body.dataset.ptr=e.pointerType});
-document.addEventListener('click',e=>{const k=keyOf(e);if(k&&document.body.dataset.ptr!=='mouse')play(k.dataset.k)});
-document.addEventListener('keydown',e=>{if(e.repeat||e.metaKey||e.ctrlKey||e.altKey)return;const k=document.querySelector(`.keys i[data-k="${/^[deck]$/i.test(e.key)?e.key.toLowerCase():'-'}"]`);if(k){k.classList.add('dn');play(k.dataset.k)}});
+document.addEventListener('pointerdown',e=>{const k=keyOf(e);if(k&&e.pointerType==='mouse'&&e.button===0)play(k.dataset.n);document.body.dataset.ptr=e.pointerType});
+document.addEventListener('click',e=>{const k=keyOf(e);if(k&&document.body.dataset.ptr!=='mouse')play(k.dataset.n)});
+document.addEventListener('keydown',e=>{if(e.repeat||e.metaKey||e.ctrlKey||e.altKey)return;const m=[...document.querySelectorAll('.keys i')].filter(i=>i.dataset.k===e.key.toLowerCase()),k=m[(turn[e.key.toLowerCase()]=(turn[e.key.toLowerCase()]??-1)+1)%(m.length||1)];if(k){k.classList.add('dn');play(k.dataset.n)}});
 for(const t of['keyup','blur'])window.addEventListener(t,()=>document.querySelectorAll('.keys .dn').forEach(k=>k.classList.remove('dn')));
 // a new version reloads open pages: put people back where they were
 const hot=window.claude?.hot;hot?.snapshot(()=>({A,step,view,cur,ticks,flt}));
