@@ -126,6 +126,9 @@ ul.why{list-style:none;padding:0}.why li{padding-left:24px;position:relative}.wh
 @media(prefers-reduced-motion:reduce){.mach .startkey{animation:none}}
 .dawn{position:absolute;left:0;right:0;bottom:0;overflow:hidden;margin:0;font:700 13px/12px Menlo,"DejaVu Sans Mono","Liberation Mono","Droid Sans Mono","Courier New",monospace;user-select:none;-webkit-user-select:none;pointer-events:none}.dawn b{font-weight:inherit}
 @media print{.dawn{display:none}}
+/* the lit screen: fills exactly to the middle of its typed frame */
+.mach{isolation:isolate}.mach .glass{z-index:-1;background:#124e8a;left:19.7%;top:7.6%;width:60.6%;height:58.7%}
+@media(max-width:820px){.mach .glass{left:20.67%;top:8.6%;width:58.65%;height:58.6%}}
 </style></head><body>
 <nav class="task noprint"><button class="brand" data-go="start">First Deck</button><button data-go="decks">All decks</button><span id="stat" role="status"></span></nav>
 <main id="app" tabindex="-1" style="outline:0"></main>
@@ -288,7 +291,7 @@ const DRAW={music:`<pre class="a" style="--c:27" aria-hidden="true"><b style="co
 <b style="color:#c3e06a"> &#x27;------------------------&#x27;</b></pre>`};
 // the front page is one machine, 1320 units wide. Every place below is measured on that drawing
 const WORK=[['music','Homebrew music'],['text','Off-grid texting'],['write','Just writing'],['games','Old games'],['learn','Learning Linux'],['maps','Maps with no signal']];
-function start(){return `<section class="home"><div class="stagebox"><div class="mach"><pre class="body wide" style="--c:165" aria-hidden="true">                     <b style="color:#ecdcae">.=========================================================================================================================.                     </b>
+function start(){return `<section class="home"><div class="stagebox"><div class="mach"><div class="glass"></div><pre class="body wide" style="--c:165" aria-hidden="true">                     <b style="color:#ecdcae">.=========================================================================================================================.                     </b>
                 <b style="color:#ecdcae">.----&#x27;   </b><b style="color:#a3946a">%#%#%#%#%#%#%#%#%#%#%#%#%#%#%#%#%#%#%#%#%#%#%#%#%#%#%#%#%#%#%#%#%#%#%#%#%#%#%#%#%#%#%#%#%#%#%#%#%#%#%#%#%#%#%#%#%#%   </b><b style="color:#ecdcae">&#x27;----.                </b>
                <b style="color:#ecdcae">/ / </b><b style="color:#a3946a">#%#%#%#%#%#</b><b style="color:#ecdcae">+=======================================================================================================+</b><b style="color:#a3946a">#%#%#%#%#%# </b><b style="color:#ecdcae">\\ \\               </b>
               <b style="color:#ecdcae">/ / </b><b style="color:#a3946a"># </b><b style="color:#e9f1f5">.---. </b><b style="color:#a3946a">#%#%</b><b style="color:#ecdcae">| </b><b style="color:#4fe3ee">+---------------------------------------------------------------------------------------------------+ </b><b style="color:#ecdcae">|</b><b style="color:#a3946a">%#%# </b><b style="color:#e9f1f5">.---. </b><b style="color:#a3946a"># </b><b style="color:#ecdcae">\\ \\              </b>
@@ -361,23 +364,23 @@ function start(){return `<section class="home"><div class="stagebox"><div class=
  <b style="color:#ecdcae">| | </b><b style="color:#a3946a">%#%#%#%#%#%#%                                                                    %#%#%#%#%#%#% </b><b style="color:#ecdcae">| | </b>
  <b style="color:#ecdcae">| | </b><b style="color:#a3946a">#%#%#%#%#%#%#                                                                    #%#%#%#%#%#%# </b><b style="color:#ecdcae">| | </b>
  <b style="color:#ecdcae">| | </b><b style="color:#a3946a">%#%#%#%#%#%#%                                                                    %#%#%#%#%#%#% </b><b style="color:#ecdcae">| | </b>
- <b style="color:#ecdcae">&#x27;====================================================================================================&#x27; </b></pre><div class="say"><p>A cyberdeck, or deck, is a small computer you build yourself. What makes them exciting is that they can have many uses for both fun and apocalypse survival!</p><p>Need it off the grid? You can build that! Want one to play homebrew music programs? You can build that! Want one to have your own personal thingamabob? <span style="white-space:nowrap">YOU CAN BUILD THAT!</span></p><p>It starts with just answering four questions and choose one you can finish, with the parts list given to you.</p></div><pre class="a buddy" style="--c:35" aria-hidden="true"><b style="color:#ff6f5e">        .----------------------.   </b>
-<b style="color:#ff6f5e">       /                      /|   </b>
-<b style="color:#c792ff">      .----------------------. </b><b style="color:#ff6f5e">|   </b>
-<b style="color:#c792ff">      | </b><b style="color:#7ee36c">.------------------. </b><b style="color:#c792ff">| </b><b style="color:#ff6f5e">|   </b>
-<b style="color:#c792ff">      | </b><b style="color:#7ee36c">|                  | </b><b style="color:#c792ff">| </b><b style="color:#ff6f5e">|   </b>
-<b style="color:#c792ff">      | </b><b style="color:#7ee36c">|    ^        ^    | </b><b style="color:#c792ff">| </b><b style="color:#ff6f5e">|</b><b style="color:#4fe3ee">--.</b>
-  <b style="color:#4fe3ee">.---</b><b style="color:#c792ff">| </b><b style="color:#7ee36c">|                  | </b><b style="color:#c792ff">| </b><b style="color:#ff6f5e">|  </b><b style="color:#4fe3ee">|</b>
-  <b style="color:#4fe3ee">|   </b><b style="color:#c792ff">| </b><b style="color:#7ee36c">|       \\__/       | </b><b style="color:#c792ff">| </b><b style="color:#ff6f5e">|  </b><b style="color:#4fe3ee">|</b>
-  <b style="color:#4fe3ee">|   </b><b style="color:#c792ff">| </b><b style="color:#7ee36c">|                  | </b><b style="color:#c792ff">| </b><b style="color:#ff6f5e">|</b><b style="color:#4fe3ee">--&#x27;</b>
-  <b style="color:#4fe3ee">|   </b><b style="color:#c792ff">| </b><b style="color:#7ee36c">&#x27;------------------&#x27; </b><b style="color:#c792ff">| </b><b style="color:#ff6f5e">/   </b>
-  <b style="color:#4fe3ee">&#x27;---</b><b style="color:#c792ff">&#x27;----------------------&#x27;/    </b>
+ <b style="color:#ecdcae">&#x27;====================================================================================================&#x27; </b></pre><div class="say"><p>A cyberdeck, or deck, is a small computer you build yourself. What makes them exciting is that they can have many uses for both fun and apocalypse survival!</p><p>Need it off the grid? You can build that! Want one to play homebrew music programs? You can build that! Want one to have your own personal thingamabob? <span style="white-space:nowrap">YOU CAN BUILD THAT!</span></p><p>It starts with just answering four questions and choose one you can finish, with the parts list given to you.</p></div><pre class="a buddy" style="--c:35" aria-hidden="true"><b style="color:#ffa395">        .----------------------.   </b>
+<b style="color:#ffa395">       /                      /|   </b>
+<b style="color:#dcbcff">      .----------------------. </b><b style="color:#ffa395">|   </b>
+<b style="color:#dcbcff">      | </b><b style="color:#7ee36c">.------------------. </b><b style="color:#dcbcff">| </b><b style="color:#ffa395">|   </b>
+<b style="color:#dcbcff">      | </b><b style="color:#7ee36c">|                  | </b><b style="color:#dcbcff">| </b><b style="color:#ffa395">|   </b>
+<b style="color:#dcbcff">      | </b><b style="color:#7ee36c">|    ^        ^    | </b><b style="color:#dcbcff">| </b><b style="color:#ffa395">|</b><b style="color:#4fe3ee">--.</b>
+  <b style="color:#4fe3ee">.---</b><b style="color:#dcbcff">| </b><b style="color:#7ee36c">|                  | </b><b style="color:#dcbcff">| </b><b style="color:#ffa395">|  </b><b style="color:#4fe3ee">|</b>
+  <b style="color:#4fe3ee">|   </b><b style="color:#dcbcff">| </b><b style="color:#7ee36c">|       \\__/       | </b><b style="color:#dcbcff">| </b><b style="color:#ffa395">|  </b><b style="color:#4fe3ee">|</b>
+  <b style="color:#4fe3ee">|   </b><b style="color:#dcbcff">| </b><b style="color:#7ee36c">|                  | </b><b style="color:#dcbcff">| </b><b style="color:#ffa395">|</b><b style="color:#4fe3ee">--&#x27;</b>
+  <b style="color:#4fe3ee">|   </b><b style="color:#dcbcff">| </b><b style="color:#7ee36c">&#x27;------------------&#x27; </b><b style="color:#dcbcff">| </b><b style="color:#ffa395">/   </b>
+  <b style="color:#4fe3ee">&#x27;---</b><b style="color:#dcbcff">&#x27;----------------------&#x27;/    </b>
      <b style="color:#ffd23c">/</b><b style="color:#4fe3ee">[][][][][][][][][][][]</b><b style="color:#ffd23c">\\      </b>
     <b style="color:#ffd23c">/ </b><b style="color:#4fe3ee">[][][][][][][][][][][] </b><b style="color:#ffd23c">\\     </b>
    <b style="color:#ffd23c">/  </b><b style="color:#4fe3ee">[][][][========][][][]  </b><b style="color:#ffd23c">\\    </b>
   <b style="color:#ffd23c">/____________________________\\   </b>
-<b style="color:#ff6f5e">  |  </b><b style="color:#ffd23c">(o)  </b><b style="color:#ffa24d">||||||||||||||  </b><b style="color:#ff6f5e">[=]  |   </b>
-<b style="color:#ff6f5e">  &#x27;----------------------------&#x27;   </b></pre>
+<b style="color:#ffa395">  |  </b><b style="color:#ffd23c">(o)  </b><b style="color:#ffa24d">||||||||||||||  </b><b style="color:#ffa395">[=]  |   </b>
+<b style="color:#ffa395">  &#x27;----------------------------&#x27;   </b></pre>
 <h1 aria-label="Let's find your first cyberdeck."><span aria-hidden="true">Let’s find your first</span></h1><span class="keys" aria-hidden="true">${[...'cyberdeck'].map((c,i)=>`<i data-k="${c}" data-n="${i}" style="left:${(247+75*i)/13.2}%"><u>${KEYFRAME}</u><em>${c}</em></i>`).join('')}</span>
 <button class="startkey" data-go="q" aria-label="Start"><u>${STARTFRAME}</u><em><span>Start<s> &lt;-'</s></span></em></button><button class="space" data-go="decks" aria-label="Just show me the decks"><u>${SPACEFRAME}</u><em>Just show me the decks.</em></button></div></div>
 <div class="say below2"><p>A cyberdeck, or deck, is a small computer you build yourself. What makes them exciting is that they can have many uses for both fun and apocalypse survival!</p><p>Need it off the grid? You can build that! Want one to play homebrew music programs? You can build that! Want one to have your own personal thingamabob? <span style="white-space:nowrap">YOU CAN BUILD THAT!</span></p><p>It starts with just answering four questions and choose one you can finish, with the parts list given to you.</p><button class="bigstart" data-go="q">Start</button></div>
