@@ -189,26 +189,18 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  else if(d.f!==undefined){flt=d.f;draw(false);app.querySelector(`[data-f="${d.f}"]`).focus({preventScroll:true})}
  else if(d.a!==undefined){const q=Q[step],v=q.o[d.a][0];if(q.multi){const o=(A[q.k]||[]).filter(x=>v==='any'?x===v:x!=='any');A[q.k]=o.includes(v)?o.filter(x=>x!==v):[...o,v]}else A[q.k]=v;draw(false);app.querySelector(`[data-a="${d.a}"]`).focus({preventScroll:true})}});
 document.addEventListener('change',e=>{if(e.target.dataset.t!==undefined){ticks[cur][e.target.dataset.t]=e.target.checked;total()}});
-/* key sounds: nine keys, nine sounds, so typing the word plays a tune. All made in the browser, no sound files */
-function voice(c,k,t){const out=c.createGain();out.gain.value=.5;out.connect(c.destination);
- const osc=(type,f,peak,len,f2,at=0)=>{const t0=t+at;const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t0);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t0+.12);g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(peak,t0+.006);g.gain.exponentialRampToValueAtTime(.0001,t0+len);o.connect(g).connect(out);o.start(t0);o.stop(t0+len+.02)};
- osc('square',2400,.05,.018);
- const n=+k;
- if(n===1){osc('sawtooth',392,.16,.22);osc('triangle',392,.35,.3)}
- if(n===2){osc('sine',196,.9,.28,98);osc('triangle',196,.3,.12)}
- if(n===4){for(const j of[0,.05,.1])osc('square',880,.42,.06,0,j)}
- if(n===7){osc('sine',1046.5,.55,.8);osc('sine',4186,.1,.35)}
- if(n===6){osc('square',1318.5,.13,.25);osc('sine',1318.5,.25,.3)}
- if(n===5){osc('triangle',587.33,.7,.5);osc('sine',1174.66,.18,.25)}
- if(n===3){osc('square',659.25,.2,.3);osc('sine',659.25,.3,.35)}
- if(n===0){osc('sine',523.25,.7,.9);osc('sine',2093,.16,.5)}
- if(n===8)osc('sine',392,.8,.2,1568)}
+/* key sounds: typing the word plays the opening of Fur Elise, with a different instrument on each key. All made in the browser, no sound files */
+const TUNE=[659.26,622.25,659.26,622.25,659.26,493.88,587.33,523.25,440]; // E D# E D# E B D C A
+// one instrument per key: wave, loudness, overtone (times the note), its loudness, how long it rings
+const INST=[['sine',.6,4,.12,.48],['sawtooth',.17,1,.12,.32],['triangle',.6,.5,.25,.32],['square',.17,1,.2,.32],['sine',.5,3,.2,.32],['triangle',.62,2,.16,.42],['square',.13,2,.12,.32],['sine',.55,2.76,.1,.5],['triangle',.55,2,.25,.9]];
+function voice(c,k,t){const[w,p,m,q,len]=INST[k],out=c.createGain();out.gain.value=.55;out.connect(c.destination);
+ for(const[type,peak,x]of[[w,p,1],['sine',q,m]]){const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=TUNE[k]*x;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g).connect(out);o.start(t);o.stop(t+len+.03)}}
 let AC;function play(k){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const go=()=>voice(AC,k,AC.currentTime+.005);AC.state==='running'?go():AC.resume().then(go)}catch(e){}}
-const turn={};
+const turn={};let last=0;
 const keyOf=e=>e.target.closest&&e.target.closest('.keys i');
 document.addEventListener('pointerdown',e=>{const k=keyOf(e);if(k&&e.pointerType==='mouse'&&e.button===0)play(k.dataset.n);document.body.dataset.ptr=e.pointerType});
 document.addEventListener('click',e=>{const k=keyOf(e);if(k&&document.body.dataset.ptr!=='mouse')play(k.dataset.n)});
-document.addEventListener('keydown',e=>{if(e.repeat||e.metaKey||e.ctrlKey||e.altKey)return;const m=[...document.querySelectorAll('.keys i')].filter(i=>i.dataset.k===e.key.toLowerCase()),k=m[(turn[e.key.toLowerCase()]=(turn[e.key.toLowerCase()]??-1)+1)%(m.length||1)];if(k){k.classList.add('dn');play(k.dataset.n)}});
+document.addEventListener('keydown',e=>{if(e.repeat||e.metaKey||e.ctrlKey||e.altKey)return;if(/^[a-z]$/i.test(e.key)){if(Date.now()-last>2000)for(const k in turn)delete turn[k];last=Date.now()}const m=[...document.querySelectorAll('.keys i')].filter(i=>i.dataset.k===e.key.toLowerCase()),k=m[(turn[e.key.toLowerCase()]=(turn[e.key.toLowerCase()]??-1)+1)%(m.length||1)];if(k){k.classList.add('dn');play(k.dataset.n)}});
 for(const t of['keyup','blur'])window.addEventListener(t,()=>document.querySelectorAll('.keys .dn').forEach(k=>k.classList.remove('dn')));
 // a new version reloads open pages: put people back where they were
 const hot=window.claude?.hot;hot?.snapshot(()=>({A,step,view,cur,ticks,flt}));
