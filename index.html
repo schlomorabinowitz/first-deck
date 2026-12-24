@@ -144,6 +144,8 @@ ul.why{list-style:none;padding:0}.why li{padding-left:24px;position:relative}.wh
 .frame{position:absolute;inset:0;margin:0;overflow:hidden;pointer-events:none;white-space:pre;font:700 14px/14px Menlo,"DejaVu Sans Mono","Liberation Mono","Droid Sans Mono","Courier New",monospace;font-variant-ligatures:none;-webkit-text-size-adjust:none;text-size-adjust:none;user-select:none;-webkit-user-select:none}.frame b{font-weight:inherit}.f1{color:var(--l1)}.f2{color:var(--l2)}.f3{color:var(--l3)}
 .win>*:not(.frame){position:relative}
 @media(max-width:600px){.frame{font-size:11px}}@media print{.frame{display:none}.win{border:1px solid #000}}
+.ask{container-type:inline-size;background:#052548;padding:30px 0}.ask .a{font-size:calc(92cqw/var(--c)/.602);line-height:1.2;width:max-content;margin:0 auto}.hmm{color:#fff}
+@media(max-width:820px){.stage.q>.win:first-child .orn{display:none}.ask{padding:12px 0}.ask .a{font-size:calc(min(66cqw,330px)/var(--c)/.602)}}
 </style></head><body>
 <nav class="task noprint"><button class="brand" data-go="start">First Deck</button><button data-go="decks">All decks</button><span id="stat" role="status"></span></nav>
 <main id="app" tabindex="-1" style="outline:0"></main>
@@ -241,7 +243,43 @@ const typeFrame=w=>{const f=w.querySelector('.frame'),W=w.clientWidth,H=w.client
  f.style.letterSpacing=W/n-cw+'px';f.style.lineHeight=H/m+'px';f.innerHTML=[bar,top,dot,...Array(m-6).fill(mid),dot,bot,bar].join('\n')};
 const frames=new ResizeObserver(l=>l.forEach(o=>typeFrame(o.target)));
 const live=()=>rank(A).filter(r=>!r.m.length);
-function side(){const r=rank(A),l=live(),t=r[0].b;return win(t.name,`${pic(t)}<div class="cap"><b>${t.line}</b><span>${t.cost}</span></div><div class="strip">${B.map(b=>`<div class="${l.some(x=>x.b===b)?'':'out'}">${ART[b.id]}</div>`).join('')}</div>`)}
+// question one shows no deck yet: a typed computer wonders what it could be, and answers when you pick
+const IDEAS={carry:'a pocket computer',text:'a radio for texting',write:'a quiet notebook',music:'a music box',games:'a game machine',learn:'a place to learn',any:'surprise me'};let idea=0;
+const hmm=()=>{const v=A.use||[],k=v[v.length-1],l=Object.values(IDEAS);return ('&gt; '+(k?(IDEAS[k]||k)+'!':l[idea%6]+'?')+'_').padEnd(50)};
+setInterval(()=>{const h=$('.hmm');if(h&&!(A.use||[]).length&&!matchMedia('(prefers-reduced-motion:reduce)').matches){idea++;h.innerHTML=hmm()}},1900);
+const ask=()=>win('Your first deck',`<div class="ask" role="img" aria-label="A little computer asks: What can I be today?"><pre class="a" aria-hidden="true" style="--c:60"><b style="color:#ffd23c">                           ( ? )                            </b>
+<b style="color:#ffd23c">                             |                              </b>
+  <b style="color:#c792ff">.------------------------------------------------------.</b>  
+  <b style="color:#c792ff">|</b> <b style="color:#4fe3ee">.--------------------------------------------------.</b> <b style="color:#c792ff">|</b>  
+  <b style="color:#c792ff">|</b> <b style="color:#4fe3ee">|</b>                                                  <b style="color:#4fe3ee">|</b> <b style="color:#c792ff">|</b>  
+  <b style="color:#c792ff">|</b> <b style="color:#4fe3ee">|</b><b style="color:#ffd23c">            #   #  #   #   ###   #####            </b><b style="color:#4fe3ee">|</b> <b style="color:#c792ff">|</b>  
+  <b style="color:#c792ff">|</b> <b style="color:#4fe3ee">|</b><b style="color:#ffd23c">            #   #  #   #  #   #    #              </b><b style="color:#4fe3ee">|</b> <b style="color:#c792ff">|</b>  
+  <b style="color:#c792ff">|</b> <b style="color:#4fe3ee">|</b><b style="color:#ffd23c">            # # #  #####  #####    #              </b><b style="color:#4fe3ee">|</b> <b style="color:#c792ff">|</b>  
+  <b style="color:#c792ff">|</b> <b style="color:#4fe3ee">|</b><b style="color:#ffd23c">            ## ##  #   #  #   #    #              </b><b style="color:#4fe3ee">|</b> <b style="color:#c792ff">|</b>  
+  <b style="color:#c792ff">|</b> <b style="color:#4fe3ee">|</b><b style="color:#ffd23c">            #   #  #   #  #   #    #              </b><b style="color:#4fe3ee">|</b> <b style="color:#c792ff">|</b>  
+  <b style="color:#c792ff">|</b> <b style="color:#4fe3ee">|</b>                                                  <b style="color:#4fe3ee">|</b> <b style="color:#c792ff">|</b>  
+  <b style="color:#c792ff">|</b> <b style="color:#4fe3ee">|</b><b style="color:#ecdcae">   ####   ###   #   #      ###      ####   #####  </b><b style="color:#4fe3ee">|</b> <b style="color:#c792ff">|</b>  
+  <b style="color:#c792ff">|</b> <b style="color:#4fe3ee">|</b><b style="color:#ecdcae">  #      #   #  ##  #       #       #   #  #      </b><b style="color:#4fe3ee">|</b> <b style="color:#c792ff">|</b>  
+  <b style="color:#c792ff">|</b> <b style="color:#4fe3ee">|</b><b style="color:#ecdcae">  #      #####  # # #       #       ####   ####   </b><b style="color:#4fe3ee">|</b> <b style="color:#c792ff">|</b>  
+  <b style="color:#c792ff">|</b> <b style="color:#4fe3ee">|</b><b style="color:#ecdcae">  #      #   #  #  ##       #       #   #  #      </b><b style="color:#4fe3ee">|</b> <b style="color:#c792ff">|</b>  
+  <b style="color:#c792ff">|</b> <b style="color:#4fe3ee">|</b><b style="color:#ecdcae">   ####  #   #  #   #      ###      ####   #####  </b><b style="color:#4fe3ee">|</b> <b style="color:#c792ff">|</b>  
+  <b style="color:#c792ff">|</b> <b style="color:#4fe3ee">|</b>                                                  <b style="color:#4fe3ee">|</b> <b style="color:#c792ff">|</b>  
+  <b style="color:#c792ff">|</b> <b style="color:#4fe3ee">|</b><b style="color:#7ee36c">     #####   ###   ####    ###   #   #  ####      </b><b style="color:#4fe3ee">|</b> <b style="color:#c792ff">|</b>  
+  <b style="color:#c792ff">|</b> <b style="color:#4fe3ee">|</b><b style="color:#7ee36c">       #    #   #  #   #  #   #   # #       #     </b><b style="color:#4fe3ee">|</b> <b style="color:#c792ff">|</b>  
+  <b style="color:#c792ff">|</b> <b style="color:#4fe3ee">|</b><b style="color:#7ee36c">       #    #   #  #   #  #####    #      ##      </b><b style="color:#4fe3ee">|</b> <b style="color:#c792ff">|</b>  
+  <b style="color:#c792ff">|</b> <b style="color:#4fe3ee">|</b><b style="color:#7ee36c">       #    #   #  #   #  #   #    #              </b><b style="color:#4fe3ee">|</b> <b style="color:#c792ff">|</b>  
+  <b style="color:#c792ff">|</b> <b style="color:#4fe3ee">|</b><b style="color:#7ee36c">       #     ###   ####   #   #    #      #       </b><b style="color:#4fe3ee">|</b> <b style="color:#c792ff">|</b>  
+  <b style="color:#c792ff">|</b> <b style="color:#4fe3ee">|</b>                                                  <b style="color:#4fe3ee">|</b> <b style="color:#c792ff">|</b>  
+  <b style="color:#c792ff">|</b> <b style="color:#4fe3ee">|</b>   <b class="hmm">${hmm()}</b><b style="color:#4fe3ee">|</b> <b style="color:#c792ff">|</b>  
+  <b style="color:#c792ff">|</b> <b style="color:#4fe3ee">|</b>                                                  <b style="color:#4fe3ee">|</b> <b style="color:#c792ff">|</b>  
+  <b style="color:#c792ff">|</b> <b style="color:#4fe3ee">'--------------------------------------------------'</b> <b style="color:#c792ff">|</b>  
+  <b style="color:#c792ff">'------------------------------------------------------'</b>  
+  <b style="color:#ffa24d">/</b>  <b style="color:#4fe3ee">[][][][][][][][][][][][][][][][][][][][][][][][][]</b>  <b style="color:#ffa24d">\\</b>  
+ <b style="color:#ffa24d">/</b>   <b style="color:#4fe3ee">[][][][][][][][][][][][][][][][][][][][][][][][][]</b>   <b style="color:#ffa24d">\\</b> 
+<b style="color:#ffa24d">/</b>    <b style="color:#4fe3ee">[][][][][][][][====================][][][][][][][]</b>    <b style="color:#ffa24d">\\</b>
+<b style="color:#ffa24d">'----------------------------------------------------------'</b></pre></div>${strip()}`);
+const strip=()=>{const l=live();return `<div class="strip">${B.map(b=>`<div class="${l.some(x=>x.b===b)?'':'out'}">${ART[b.id]}</div>`).join('')}</div>`};
+function side(){if(!step)return ask();const r=rank(A),l=live(),t=r[0].b;return win(t.name,`${pic(t)}<div class="cap"><b>${t.line}</b><span>${t.cost}</span></div>${strip()}`)}
 // every drawing here is typed: plain keyboard characters, coloured with <b>
 const KEYFRAME=".------.\n|      |\n|      |\n|      |\n|      |\n'------'",STARTFRAME=".-----------------.\n|                 |\n|                 |\n|                 |\n|                 |\n'-----------------'",SPACEFRAME=".-----------------------------------------------------------------------------------------------------.\n|                                                                                                     |\n|                                                                                                     |\n|                                                                                                     |\n'-----------------------------------------------------------------------------------------------------'";
 const DRAW={music:`<pre class="a" style="--c:27" aria-hidden="true"><b style="color:#ecdcae"> .------------------------.</b>
