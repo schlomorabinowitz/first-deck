@@ -49,4 +49,4 @@ Every deck and photo belongs to the person or company that made it. This table s
 
 Fonts: Bagel Fat One, Tektur and Familjen Grotesk, all under the SIL Open Font License.
 
-The front page artwork in `img/ui/` was designed with Linen (linen.ai), then cut into working pieces. The six small computers are illustrations, not real decks.
+The front page drawings are plain keyboard characters, typed as text in `index.html`. The layout started as a Linen (linen.ai) design. The six small computers are illustrations, not real decks.
