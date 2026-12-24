@@ -38,7 +38,7 @@ Every deck and photo belongs to the person or company that made it. This table s
 | Zerowriter Ink+ | Zerowriter | [Zerowriter](https://zerowriter.ink/products/zerowriter-ink) |  |
 | GLIDE Synth | CHARL3X | [GitHub](https://github.com/CHARL3X/GLIDE-Synth-Cardputer-ADV) |  |
 | Zynthian V5.1 Kit | Zynthian | [Zynthian shop](https://shop.zynthian.org/) |  |
-| PiGo | daviel | [Tindie](https://www.tindie.com/products/daviel/pigo-handheld-raspberry-pi-gaming-console/) | [MakerWorld](https://makerworld.com/en/models/2778781-pigo-handheld-raspberry-pi-gaming-console) |
+| PiGo | daviel | [Tindie](https://www.tindie.com/products/daviel/pigo-handheld-raspberry-pi-gaming-console/) |  |
 | Steam Deck Laptop | glaucon1984 | [MakerWorld](https://makerworld.com/en/models/1864755-steam-deck-keyboard-case) |  |
 | Thumby | TinyCircuits | [Maker Shed](https://www.makershed.com/products/thumby-the-tiny-playable-programmable-keychain) |  |
 | T-Deck Plus | LILYGO | [LILYGO shop](https://lilygo.cc/products/t-deck-plus-meshtastic) |  |
