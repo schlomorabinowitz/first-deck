@@ -6,7 +6,7 @@ This is an early draft, shared for opinions.
 
 ## Whose decks these are
 
-Every deck and photo belongs to the person or company that made it. This table says who, and where our details came from.
+Every deck and photo belongs to the person or company that made it. This table says who, and where our details came from. Three photos are by someone other than the maker: AlphaSmart Neo (Quinby), AlphaSmart Dana (Gene Wilburn) and Raspberry Pi 400 Kit (Adafruit).
 
 | Deck | Made by | Our source | Found through |
 |---|---|---|---|
@@ -66,6 +66,16 @@ Every deck and photo belongs to the person or company that made it. This table s
 | PinkPad | Kati | [missmolerat.com](https://missmolerat.com/posts/pinkpad/) | [Hackster.io](https://www.hackster.io/news/this-pink-toy-laptop-is-actually-a-fully-functional-arch-linux-machine-53caac3c2b39) |
 | Modular C-Deck | sgordienko | [Printables](https://www.printables.com/model/1355982-modular-c-deck-clamshell-palmtop) | [Hackaday.io](https://hackaday.io/project/203116-mobile-c-deck) |
 | Don't Panic Deck | RolandJuno | [Printables](https://www.printables.com/model/1775113-dont-panic-cyberdeck) | [Hackaday](https://hackaday.com/2026/07/09/get-a-handle-on-this-compact-pi-portable/) |
+| Cardputer Adv | M5Stack | [M5Stack docs](https://docs.m5stack.com/en/core/Cardputer-Adv) | [M5Stack shop](https://shop.m5stack.com/products/m5stack-cardputer-adv-version-esp32-s3) |
+| AlphaSmart Neo (used) | AlphaSmart | [writerDeck list](https://github.com/brsloan/writerDeck/blob/main/list-of-commercial-writerdecks.md#alphasmart-neo) |  |
+| AlphaSmart Dana (used) | AlphaSmart | [writerDeck list](https://github.com/brsloan/writerDeck/blob/main/list-of-commercial-writerdecks.md#alphasmart-dana) |  |
+| Tulip Creative Computer | shore pine sound systems | [the Tulip site](https://tulip.computer/) | [Makerfabs](https://www.makerfabs.com/the-tulip-creative-computer.html) |
+| Raspberry Pi 400 Kit | Raspberry Pi | [Adafruit](https://www.adafruit.com/product/4796) |  |
+| Arduboy FX-C | Arduboy | [the Arduboy site](https://www.arduboy.com/shop/p/arduboy-fx-c) | [Make:](https://makezine.com/article/technology/review-arduboy-fx-c/) |
+| Pocket Operator Rhythm | teenage engineering | [Thomann](https://www.thomannmusic.com/teenage_engineering_po_12_rhythm.htm) | [teenage engineering](https://teenage.engineering/store/po-12) |
+| Pocket Operator K.O! | teenage engineering | [Thomann](https://www.thomannmusic.com/teenage_engineering_po_33_k_o.htm) | [teenage engineering](https://teenage.engineering/store/po-33) |
+| Badgeware Badger | Pimoroni | [Pimoroni shop](https://shop.pimoroni.com/en-us/products/badger-2350) | [Badgeware](https://badgewa.re/) |
+| ThinkNode M1 | Elecrow | [Elecrow shop](https://www.elecrow.com/thinknode-m1-meshtastic-lora-signal-transceiver-powered-by-nrf52840-with-154-screen-support-gps.html) | [CNX Software](https://www.cnx-software.com/2025/07/07/thinknode-m1-m2-review-getting-started-with-meshtastic/) |
 
 Fonts: Bagel Fat One, Tektur and Familjen Grotesk, all under the SIL Open Font License.
 
