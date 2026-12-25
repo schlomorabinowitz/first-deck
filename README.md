@@ -40,7 +40,7 @@ Every deck and photo belongs to the person or company that made it. This table s
 | Zynthian V5.1 Kit | Zynthian | [Zynthian shop](https://shop.zynthian.org/) |  |
 | PiGo | daviel | [Tindie](https://www.tindie.com/products/daviel/pigo-handheld-raspberry-pi-gaming-console/) |  |
 | Steam Deck Laptop | glaucon1984 | [MakerWorld](https://makerworld.com/en/models/1864755-steam-deck-keyboard-case) |  |
-| Thumby | TinyCircuits | [Maker Shed](https://www.makershed.com/products/thumby-the-tiny-playable-programmable-keychain) |  |
+| Thumby | TinyCircuits | [TinyCircuits shop](https://tinycircuits.com/products/thumby) | [Maker Shed](https://www.makershed.com/products/thumby-the-tiny-playable-programmable-keychain) |
 | T-Deck Plus | LILYGO | [LILYGO shop](https://lilygo.cc/products/t-deck-plus-meshtastic) |  |
 | Chatter 2.0 | CircuitMess | [CircuitMess](https://www.circuitmess.com/products/chatter-2-0) |  |
 | Fruit Jam Kit | Adafruit | [Adafruit](https://www.adafruit.com/product/6429) |  |
@@ -56,6 +56,16 @@ Every deck and photo belongs to the person or company that made it. This table s
 | Micro Journal Baby Shark | Un Kyu Lee | [GitHub](https://github.com/unkyulee/micro-journal/blob/main/rev.2/2.1.mini/readme.md) | [Yanko Design](https://www.yankodesign.com/2026/11/07/micro-journal-rev-2-1-mini-writing-laptop-pairs-a-wide-screen-with-just-48-keys) |
 | Foliodeck | vagabondvivant | [Imgur](https://imgur.com/gallery/foliodeck-kVJfDXI) | [Hackaday](https://hackaday.com/2024/07/29/foliodeck-squeezes-a-writerdeck-into-a-planner/) |
 | Briefcase Deck | Brian Corteil | [Raspberry Pi](https://www.raspberrypi.com/news/create-your-own-cyberdeck/) | [TechRadar](https://www.techradar.com/computing/raspberry-pi/raspberry-pi-shares-how-to-build-your-own-cyberdeck-computer-inside-a-waterproof-briefcase-and-itll-only-cost-you-usd250) |
+| ThinkNode M9 | Elecrow | [Elecrow shop](https://www.elecrow.com/thinknode-m9-meshtastic-communication-terminal-with-full-keyboard-2-4inch-lcd.html) | [CNX Software](https://www.cnx-software.com/2026/09/18/elecrow-thinknode-m9-review-qwerty-terminal-meshcore-firmware/) |
+| BYOK | BYOK | [the BYOK site](https://byok.io/device) |  |
+| picoTracker Advance | Xiphonics | [Perfect Circuit](https://www.perfectcircuit.com/xiphonics-picotracker-advance.html) |  |
+| Badgeware Tufty | Pimoroni | [Pimoroni shop](https://shop.pimoroni.com/en-us/products/tufty-2350) | [Raspberry Pi](https://www.raspberrypi.com/news/raspberry-pi-badgeware/) |
+| etyper | Quackieduckie | [Hackaday.io](https://hackaday.io/project/205065-etyper) |  |
+| Mermaid in the Shell | Claudia of Bimbotech | [bimbotech.co](https://bimbotech.co/my-cyberdeck-build-mermaid-in-the-shell/) | [Hackaday](https://hackaday.com/2026/05/11/mermaid-clutch-purse-cyberdeck-is-unappologetically-girly/) |
+| Polly Pocket Deck | heychaostheory | [Instructables](https://www.instructables.com/Cyberdeck-in-a-Polly-Pocket-Shell) | [Hackster.io on Instagram](https://www.instagram.com/p/Dg8E1Fjxpr2/) |
+| PinkPad | Kati | [missmolerat.com](https://missmolerat.com/posts/pinkpad/) | [Hackster.io](https://www.hackster.io/news/this-pink-toy-laptop-is-actually-a-fully-functional-arch-linux-machine-53caac3c2b39) |
+| Modular C-Deck | sgordienko | [Printables](https://www.printables.com/model/1355982-modular-c-deck-clamshell-palmtop) | [Hackaday.io](https://hackaday.io/project/203116-mobile-c-deck) |
+| Don't Panic Deck | RolandJuno | [Printables](https://www.printables.com/model/1775113-dont-panic-cyberdeck) | [Hackaday](https://hackaday.com/2026/07/09/get-a-handle-on-this-compact-pi-portable/) |
 
 Fonts: Bagel Fat One, Tektur and Familjen Grotesk, all under the SIL Open Font License.
 
