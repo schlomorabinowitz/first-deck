@@ -46,6 +46,16 @@ Every deck and photo belongs to the person or company that made it. This table s
 | Fruit Jam Kit | Adafruit | [Adafruit](https://www.adafruit.com/product/6429) |  |
 | Tiny Apple IIe | Adafruit | [Adafruit Learn](https://learn.adafruit.com/apple-iie-fruit-jam-enclosure) |  |
 | Tiny Mac Classic | Adafruit | [Adafruit Learn](https://learn.adafruit.com/mac-classic-fruit-jam) |  |
+| Wio Tracker L1 Pro | Seeed Studio | [Seeed Studio shop](https://www.seeedstudio.com/Wio-Tracker-L1-Pro-p-6454.html) |  |
+| Walkie-Textie | Jon Davis | [Make: magazine](https://makezine.com/projects/meshtastic-walkie-textie/) |  |
+| NTS-1 mkII Kit | Korg | [Korg](https://www.korg.com/us/products/synthesizers/nts_1_mk2/) | [B&H](https://www.bhphotovideo.com/c/product/1806535-REG/korg_nts1digital2_nts_1_mkii_digital_synth.html) |
+| Synth-a-Sette | MicroKits | [MicroKits shop](https://microkits.net/products/synth-a-sette) |  |
+| RootRunner | Simon Moon | [MakerWorld](https://makerworld.com/en/models/2446094-rootrunner) |  |
+| CrowView Note | Elecrow | [Elecrow shop](https://www.elecrow.com/crowview-note-all-in-one-portable-monitor-phone-to-laptop-device-with-full-featured-type-c-sbcs-mini-pc-pc-game-console-compatibility.html) |  |
+| PicoCalc | ClockworkPi | [ClockworkPi shop](https://www.clockworkpi.com/product-page/picocalc) |  |
+| Micro Journal Baby Shark | Un Kyu Lee | [GitHub](https://github.com/unkyulee/micro-journal/blob/main/rev.2/2.1.mini/readme.md) | [Yanko Design](https://www.yankodesign.com/2026/11/07/micro-journal-rev-2-1-mini-writing-laptop-pairs-a-wide-screen-with-just-48-keys) |
+| Foliodeck | vagabondvivant | [Imgur](https://imgur.com/gallery/foliodeck-kVJfDXI) | [Hackaday](https://hackaday.com/2024/07/29/foliodeck-squeezes-a-writerdeck-into-a-planner/) |
+| Briefcase Deck | Brian Corteil | [Raspberry Pi](https://www.raspberrypi.com/news/create-your-own-cyberdeck/) | [TechRadar](https://www.techradar.com/computing/raspberry-pi/raspberry-pi-shares-how-to-build-your-own-cyberdeck-computer-inside-a-waterproof-briefcase-and-itll-only-cost-you-usd250) |
 
 Fonts: Bagel Fat One, Tektur and Familjen Grotesk, all under the SIL Open Font License.
 
