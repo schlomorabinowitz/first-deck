@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><title>First Deck</title><meta name="claude:search" content="First Deck helps a beginner choose a first cyberdeck, a small computer you build yourself. Answer four questions about use, budget, parts you own and soldering, and get a matching build with a parts list you can tick off. Includes 46 decks with photos, creator credits and source links. Dark blue page with drawings and frames typed in plain characters.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="Find your first deck: a small computer you build yourself.">
 <style>
 /* Bagel Fat One and Familjen Grotesk: SIL Open Font License, via Google Fonts */
@@ -57,6 +58,8 @@ ul.why{padding-left:22px;margin:14px 0}.why li{margin:5px 0}
 .reel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;align-items:start}.reel .cap{display:grid;gap:10px}.reel button{justify-self:start}.reel article:nth-child(even){margin-top:44px}.reel article:nth-child(odd)+article{margin-bottom:-44px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:20px 0 30px}.chips [aria-pressed=true]{background:var(--ink);color:#fff}.credit{background:var(--well);border-radius:18px;margin:8px 6px 4px;padding:12px 16px}.credit p{margin:3px 0}
 .count{text-align:center;margin:34px 0 0;color:#c9dcea}.count pre{display:inline-block;margin:0;text-align:left;font:700 17px/1.15 ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace;color:#f3e3bd}.count b{color:#2ceee2}.count p{margin:6px 0 0;font-size:16px}
+.tell{color:#2ceee2;font-weight:600;white-space:nowrap;display:inline-block;padding:8px 2px}footer .tell:focus-visible{outline-color:#ffd60a}
+.maker{max-width:640px;margin:18px auto 0;padding:0 14px}.maker form{display:grid;gap:14px;padding:6px 10px 14px}.maker form p{margin:0}.maker label{display:grid;gap:5px;font-weight:600}.maker input,.maker select,.maker textarea{font:inherit;font-weight:400;color:var(--ink);background:#fffaf0;border:2px dashed var(--ink);border-radius:0;padding:10px 12px;min-height:46px;width:100%;box-sizing:border-box}.maker textarea{min-height:120px;resize:vertical}.maker :is(input,select,textarea):focus-visible{outline:3px solid var(--blue);outline-offset:2px}.maker .hp{position:absolute;left:-9999px}.maker .fine{font-size:15px;color:var(--soft)}
 footer{max-width:760px;margin:30px auto 0;padding:0 20px;text-align:center;font-size:15px;color:#c9dcea}
 @media(max-width:820px){.reel{grid-template-columns:1fr}.reel article:nth-child(n){margin:0}.stage,.below{grid-template-columns:1fr}main{padding:20px 12px}.task{position:static}.task span{display:none}.stage.q .cap,.stage.q .stamp,.stage.q>.win:first-child .bar{display:none}.stage.q .pic img{height:170px;object-fit:cover}.in{padding:8px 10px 12px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -160,7 +163,8 @@ ul.why{list-style:none;padding:0}.why li{padding-left:24px;position:relative}.wh
 <pre class="dawn up" aria-hidden="true"></pre>
 <nav class="task noprint"><button class="brand" data-go="start">First Deck</button><button data-go="decks">All decks</button><span id="stat" role="status"></span></nav>
 <main id="app" tabindex="-1" style="outline:0"></main>
-<footer class="noprint">Early draft, shared for opinions. Prices were gathered December 24, 2026, and some are estimates, so check before you buy. Every deck and photo belongs to its creator. If one is yours, tell us and we will change it or take it down.</footer>
+<footer class="noprint">Early draft, shared for opinions. Prices were gathered December 24, 2026, and some are estimates, so check before you buy. Every deck and photo belongs to its creator. If one is yours, tell us and we will change it or take it down. <a class="tell" href="https://docs.google.com/forms/d/e/1FAIpQLSeQvakoLhIEMdlEsPP35FIm60x02CL-Ub3CNFb8pUU8rUqtmg/viewform" target="_blank" rel="noopener">Send us a note</a></footer>
+<div class="maker noprint" id="maker" hidden></div>
 <pre class="dawn" aria-hidden="true"><b style="color:#c480fa">                                                                           ....                                                                                                                             ..............                                                                                                                                                                                                          </b>
 <b style="color:#c480fa">                                                                  .........::::...........                   ..........                                                                              .......::::::::::::::......                                                                             ................               ......................                                                                  </b>
 <b style="color:#c480fa">                                                             .....:::::::::++++:::::::::::...................::::::::::.......                                                                .......:::::::++++++++++++++::::::......                                                                .......::::::::::::::::...............::::::::::::::::::::::......                                                            </b>
@@ -493,6 +497,27 @@ const NAMED={carry:'decks to carry',text:'decks for texting',write:'decks for wr
 function decks(){const az=b=>b.name.replace(/^The /,''),L=B.filter(b=>!flt||b.use.includes(flt)).sort((a,b)=>az(a).localeCompare(az(b),'en',{sensitivity:'base'}));return `<section style="text-align:center"><h1>${flt?L.length+' '+NAMED[flt]:`All ${B.length} decks`}</h1><p>Not sure? <button class="link" data-go="q" style="padding:0;min-height:0">Answer four questions</button> and we will pick one.</p><div class="chips">${F.map(f=>`<button data-f="${f[0]}" aria-pressed="${flt===f[0]}">${f[1]}</button>`).join('')}</div></section><div class="reel">${L.map(b=>`<article>${win(b.name,`${pic(b)}<div class="cap"><span><b>${b.line}</b><br>${b.cost}</span><span>Made by ${ext(b.url,b.by)}</span><button data-d="${b.id}">See the parts</button></div>`)}</article>`).join('')}</div>`}
 function total(){const b=by(cur);if(!$('#tot'))return;let s=0,u=0;b.parts.forEach((p,i)=>{if(ticks[cur][i])return;p[1]===null?u++:s+=p[1]});
  $('#tot').innerHTML=s||u?`<b>Left to buy: ${$$(s)}</b>${u?`, plus ${u} ${u===1?'part':'parts'} to price`:''}`:'<b>You have everything. Go build it.</b>'}
+/* note from a maker: our own form, sent to a Google Form. Off the GitHub address the link opens the Google Form instead */
+{const T=$('.tell'),M=$('#maker'),G=T.href.replace('viewform','formResponse');
+if(location.hostname==='schlomorabinowitz.github.io'){
+ M.innerHTML=win('A note from a maker',`<form><p>Is one of these decks or photos yours? Tell us what to change, credit or take down.</p>
+ <label>Your name<input name="entry.623154318" autocomplete="name" maxlength="120" required></label>
+ <label>Your email, so we can reply<input name="entry.1770213766" type="email" autocomplete="email" maxlength="200" required></label>
+ <label>Which deck?<select name="entry.1648312898" required><option value="">Choose one</option>${[...B].sort((a,b)=>a.name.replace(/^The /,'').localeCompare(b.name.replace(/^The /,''))).map(b=>`<option>${b.name}</option>`).join('')}<option>More than one, or something else</option></select></label>
+ <label>What should we change?<textarea name="entry.335446786" maxlength="3000" required></textarea></label>
+ <div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off" aria-label="Leave this empty"></div>
+ <p class="fine">This goes to us through Google Forms. We only use your email to reply.</p>
+ <div><button class="go">Send note</button></div><p class="said" role="status"></p></form>`);
+ const f=M.querySelector('form'),say=f.querySelector('.said'),other=`<a href="${T.href}" target="_blank" rel="noopener">use this form instead</a>`;
+ T.setAttribute('role','button');T.setAttribute('aria-expanded','false');T.setAttribute('aria-controls','maker');
+ T.onkeydown=e=>{if(e.key===' '){e.preventDefault();T.click()}};
+ T.onclick=e=>{e.preventDefault();M.hidden=!M.hidden;T.setAttribute('aria-expanded',String(!M.hidden));if(M.hidden)return;
+  const s=f.querySelector('select');if(view==='deck'&&!s.value)s.value=by(cur).name;f.querySelector('input').focus({preventScroll:true});M.scrollIntoView({block:'center'})};
+ f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector('.go'),d=new URLSearchParams(new FormData(f));if(d.get('website'))return;d.delete('website');
+  b.disabled=true;say.textContent='Sending...';
+  try{await fetch(G,{method:'POST',mode:'no-cors',credentials:'omit',body:d});f.reset();say.innerHTML=`<b>Thank you. Your note is on its way.</b> If you don't hear back, ${other}.`}
+  catch{say.innerHTML=`<b>That didn't send.</b> Your note is still here. Try again, or ${other}.`}
+  b.disabled=false}}}
 /* visit counter: a free outside service (abacus.jasoncameron.dev) keeps one number. One visit per browser tab; hidden if it can't be reached */
 let visits=0;
 function count(){const c=$('.count');if(!c||!visits)return;const d=String(visits).padStart(6,'0').split(''),e=n=>n.repeat(d.length);
