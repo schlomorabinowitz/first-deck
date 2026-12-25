@@ -1,6 +1,6 @@
 # First Deck
 
-Find your first deck: a small computer you build yourself. Answer four questions and get one you can finish, with the parts list.
+Find your first deck: a small computer you build yourself. Answer a few questions and get four that suit you, with parts lists.
 
 This is an early draft, shared for opinions.
 
