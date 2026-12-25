@@ -16,7 +16,7 @@ Every deck and photo belongs to the person or company that made it. This table s
 | Bumble Berry Pi | samcervantes | [GitHub](https://github.com/samcervantes/bumble-berry-pi) |  |
 | HackberryPi CM5 | Zitao | [GitHub](https://github.com/ZitaoTech/HackberryPiCM5) |  |
 | The Pelican Deck | cubzzy | [GitHub](https://github.com/cubzzy/cyberdeck) |  |
-| Pi 5 Handheld | MadHias | [MakerWorld](https://makerworld.com/en/models/2599635-raspberry-pi5-cyberdeck) | Adafruit blog |
+| Pi 5 Handheld | MadHias | [MakerWorld](https://makerworld.com/en/models/2599635-raspberry-pi5-cyberdeck) |  |
 | Pocket Music Workstation | chrisicksix | [MakerWorld](https://makerworld.com/en/models/1440390-cyberdeck-raspberry-pi-4-5) |  |
 | Mini Linux Laptop | ndj-print | [MakerWorld](https://makerworld.com/en/models/2896724-raspberry-pi-cyberdeck-5-inch-touch-display-2) |  |
 | Foldable Pi 5 Deck | ndj-print | [MakerWorld](https://makerworld.com/en/models/2684140-raspberry-pi-5-foldable-cyberdeck-3-5-camera) |  |
