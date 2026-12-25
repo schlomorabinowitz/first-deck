@@ -2,11 +2,11 @@
 
 Find your first deck: a small computer you build yourself. Answer four questions and get one you can finish, with the parts list.
 
-This is an early draft, shared for opinions. Open an issue to tell us what you think.
+This is an early draft, shared for opinions.
 
 ## Whose decks these are
 
-Every deck and photo belongs to the person or company that made it. This table says who, and where our details came from. If one is yours and you want it changed or taken down, open an issue.
+Every deck and photo belongs to the person or company that made it. This table says who, and where our details came from.
 
 | Deck | Made by | Our source | Found through |
 |---|---|---|---|
