@@ -154,7 +154,7 @@ def all_decks():
     assert len(order) == len(B)
     n = sum(1 for b in B if b['make'] != 'ready')
     title = f'All {len(B)} cyberdecks and pocket computers, with parts lists'
-    desc = f'{len(B)} cyberdecks, writerDecks, pocket synths and off-grid messengers for beginners. Each has a photo, a cost, a parts list and a link to its maker.'
+    desc = f'{len(B)} cyberdecks, writerDecks, pocket synths, radio gadgets and off-grid messengers for beginners. Each has a photo, a cost, a parts list and a link to its maker.'
     jump = ''.join(f'<a class="btn" href="#{u}">{t}</a>' for u, t in GROUPS)
     body = f'''<nav class="crumb" aria-label="Where you are"><a href="../">First Deck</a> / <span aria-current="page">All decks</span></nav>
 <section class="top"><h1>All {len(B)} decks</h1><p>A cyberdeck, or deck, is a small computer you build yourself. {n} of these are builds or kits, and {len(B) - n} arrive ready to use. Every one has a parts list and a link to its maker.</p><p>Not sure? <a href="../#questions">Answer a few questions</a> and we will find the ones that fit you.</p><div class="chips">{jump}</div></section>{"".join(out)}'''
