@@ -1,0 +1,61 @@
+name: Add your deck
+description: You built a deck, or know one that belongs on First Deck.
+title: "Add a deck: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for this. Only the first three questions need an answer, and plain words are fine.
+
+        This page is public, so please leave out anything private.
+  - type: input
+    id: name
+    attributes:
+      label: What is the deck called?
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Where can we see it?
+      description: A link to the build, the files or the shop page.
+      placeholder: https://
+    validations:
+      required: true
+  - type: dropdown
+    id: maker
+    attributes:
+      label: Did you make it?
+      options:
+        - Yes, it's mine
+        - No, someone else made it
+    validations:
+      required: true
+  - type: input
+    id: credit
+    attributes:
+      label: Who should we credit?
+      description: The maker's name or handle, the way they'd like it written.
+  - type: textarea
+    id: does
+    attributes:
+      label: What is it good for?
+      placeholder: Writing on the train, music, off-grid texting...
+  - type: textarea
+    id: parts
+    attributes:
+      label: What goes into it?
+      description: Parts, rough cost, and whether it needs soldering. A link to a parts list is great.
+  - type: dropdown
+    id: photo
+    attributes:
+      label: Can we show a photo of it?
+      description: Only the person who took the photo can say yes.
+      options:
+        - Yes, I took the photo and you can use it with credit
+        - No, please just link to it
+        - I don't know
+  - type: textarea
+    id: advice
+    attributes:
+      label: What would you tell someone building their first one?

@@ -1,10 +1,18 @@
 # First Deck
 
-**[Try First Deck](https://schlomorabinowitz.github.io/first-deck/)**
+[![The First Deck front page: a cyberdeck drawn in typed characters](img/share.jpg)](https://schlomorabinowitz.github.io/first-deck/)
 
-Find your first deck: a small computer you build yourself. Answer a few questions and get four that suit you, with parts lists. New to this? [Read the guides](https://schlomorabinowitz.github.io/first-deck/guides/).
+Find your first deck: a small computer you build yourself. Answer a few questions and get four that suit you, with parts lists.
 
-This is an early draft, shared for opinions.
+**[Find your deck](https://schlomorabinowitz.github.io/first-deck/)** · [See them all](https://schlomorabinowitz.github.io/first-deck/decks/) · [Read the beginner guides](https://schlomorabinowitz.github.io/first-deck/guides/)
+
+## Built one? Add your deck
+
+**[Tell us about it](https://github.com/schlomorabinowitz/first-deck/issues/new?template=add-your-deck.yml)**: a name and a link are enough to start. Someone else's deck counts too, and the maker always gets the credit.
+
+The best fits are ones a beginner could finish: photos of the finished deck, a full parts list you can still buy, written steps and safe power.
+
+Got a price that's wrong or a guide that lost you? [Tell us that too](https://github.com/schlomorabinowitz/first-deck/issues/new). This is an early draft, shared for opinions.
 
 ## Whose decks these are
 
