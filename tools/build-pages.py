@@ -7,7 +7,7 @@ The decks live in one place: `const B` in index.html. Run this after changing th
 
 It rewrites decks/, guides/ (from tools/guides.py), site.css, site.js, sitemap.xml and the no-script list in index.html.
 """
-import html, json, pathlib, re, shutil, sys
+import hashlib, html, json, pathlib, re, shutil, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = 'https://schlomorabinowitz.github.io/first-deck/'
@@ -191,7 +191,10 @@ table{border-collapse:collapse;width:100%;margin:14px 0}th,td{text-align:left;ve
     canopy = get('canopy').replace("'.task button,.task a,.task .brand,.task span'", "'.task a'")
     assert '.task a' in canopy
     glow = re.search(r'^const glow=.*?^return go\}\)\(\);\n', src, re.S | re.M)[0]
-    (ROOT / 'site.js').write_text(get('typeFrame') + glow + canopy + '''addEventListener('resize',canopy);document.fonts.ready.then(canopy);canopy();
+    # the homepage's bottom border, as plain characters: glow() colors it like the top one
+    art = html.unescape(re.sub(r'<[^>]+>', '', re.search(r'^<pre class="dawn" .*?</pre>', src, re.S | re.M)[0]))
+    floor = "const floor=document.createElement('pre');floor.className='dawn';floor.setAttribute('aria-hidden','true');floor.textContent=" + json.dumps(art) + ";document.body.append(floor);\n"
+    (ROOT / 'site.js').write_text(get('typeFrame') + glow + canopy + floor + '''addEventListener('resize',canopy);document.fonts.ready.then(canopy);canopy();
 const frames=new ResizeObserver(l=>l.forEach(o=>typeFrame(o.target)));document.querySelectorAll('.win').forEach(w=>{typeFrame(w);frames.observe(w)});
 ''')
 
@@ -216,6 +219,10 @@ sys.dont_write_bytecode = True
 import guides
 guide_urls = guides.build()
 front()
+# pages ask for the shared files by content, so a change is never hidden by a browser's saved copy
+VER = {f: hashlib.md5((ROOT / f).read_bytes()).hexdigest()[:8] for f in ('site.js', 'site.css')}
+for page in [*(ROOT / 'decks').rglob('index.html'), *(ROOT / 'guides').rglob('index.html')]:
+    page.write_text(re.sub(r'(?<=/)(site\.(?:js|css))"', lambda m: f'{m[1]}?v={VER[m[1]]}"', page.read_text()))
 (ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + ''.join(f'  <url><loc>{SITE}{u}</loc><lastmod>{UPDATED}</lastmod></url>\n' for u in ['', 'decks/'] + guide_urls + urls) + '</urlset>\n')
 print(f'{len(urls)} deck pages, {len(guide_urls)} guide pages, 1 list, {len(urls) + len(guide_urls) + 2} addresses in the site map')
