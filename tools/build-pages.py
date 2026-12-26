@@ -80,7 +80,7 @@ def crumbs(items):
         {'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': u} for i, (n, u) in enumerate(items)]}
 
 
-def page(path, title, desc, body, data, image=None):
+def page(path, title, desc, body, data, image='img/share.jpg'):
     up = '../' * path.count('/')
     ld = json.dumps({'@context': 'https://schema.org', '@graph': data}, ensure_ascii=False).replace('<', '\\u003c')
     img = f'<meta property="og:image" content="{SITE}{image}"><meta name="twitter:card" content="summary_large_image">' if image else ''
