@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://schlomorabinowitz.github.io/first-deck/sitemap.xml
