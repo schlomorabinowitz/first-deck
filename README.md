@@ -2,13 +2,13 @@
 
 **[Try First Deck](https://schlomorabinowitz.github.io/first-deck/)**
 
-Find your first deck: a small computer you build yourself. Answer a few questions and get four that suit you, with parts lists.
+Find your first deck: a small computer you build yourself. Answer a few questions and get four that suit you, with parts lists. New to this? [Read the guides](https://schlomorabinowitz.github.io/first-deck/guides/).
 
 This is an early draft, shared for opinions.
 
 ## Whose decks these are
 
-Every deck and photo belongs to the person or company that made it. This table says who, and where our details came from. Three photos are by someone other than the maker: AlphaSmart Neo (Quinby), AlphaSmart Dana (Gene Wilburn) and Raspberry Pi 400 Kit (Adafruit).
+Every deck and photo belongs to the person or company that made it. This table says who, and where our details came from. Some photos are by someone other than the maker: AlphaSmart Neo (Quinby), AlphaSmart Dana (Gene Wilburn), Raspberry Pi 400 Kit (Adafruit), Flock You (Seeed Studio), Rayhunter (HackedExistence), ATS Mini (the ATS Mini project), HackRF with PortaPack H4M (the Mayhem project) and tinySA (the tinySA project).
 
 Is one of these yours? If you'd like something changed, or your deck or photo taken down, [open an issue](https://github.com/schlomorabinowitz/first-deck/issues/new) or press "Send us a note" at the bottom of [the site](https://schlomorabinowitz.github.io/first-deck/).
 

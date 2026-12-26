@@ -5,7 +5,7 @@ The decks live in one place: `const B` in index.html. Run this after changing th
 
     python3 tools/build-pages.py
 
-It rewrites decks/, site.css, site.js, sitemap.xml and the no-script list in index.html.
+It rewrites decks/, guides/ (from tools/guides.py), site.css, site.js, sitemap.xml and the no-script list in index.html.
 """
 import html, json, pathlib, re, shutil, sys
 
@@ -93,7 +93,7 @@ def page(path, title, desc, body, data, image=None):
 <link rel="icon" href="{up}favicon.svg" type="image/svg+xml"><link rel="icon" href="{up}favicon.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="{up}apple-touch-icon.png">
 <link rel="stylesheet" href="{up}site.css"><script type="application/ld+json">{ld}</script></head><body class="plain">
 <pre class="dawn up" aria-hidden="true"></pre>
-<nav class="task noprint"><a class="brand" href="{up}">First Deck</a><a href="{up}decks/">All decks</a><a href="{up}#questions">Find yours</a></nav>
+<nav class="task noprint"><a class="brand" href="{up}">First Deck</a><a href="{up}decks/">All decks</a><a href="{up}guides/">Guides</a><a href="{up}#questions">Find yours</a></nav>
 <main id="app">{body}</main>
 <footer class="noprint">{foot}</footer>
 <script src="{up}site.js"></script></body></html>
@@ -182,6 +182,12 @@ table{border-collapse:collapse;width:100%;margin:14px 0}th,td{text-align:left;ve
 .partlist small{display:block;color:var(--soft);font-size:14px}.partlist .p{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.fine{font-size:15px;color:var(--soft)}
 .more{scroll-margin-top:20px}a.pic{display:block}.more h3 a{color:var(--ink)}
 .task a{white-space:nowrap}@media(max-width:820px){.task a.brand{font-size:23px}.task a{padding:8px 6px}}@media(max-width:360px){.task{gap:0;padding:8px 8px 0}.task a{font-size:15px;padding:8px 5px}.task a.brand{font-size:20px}}@media(max-width:600px){.facts th{white-space:normal}}
+.sign{max-width:640px;margin:10px auto 34px;padding:0 16px;text-align:center;color:#f3e7c4;font-size:clamp(20px,2.2vw,25px);line-height:1.45;font-weight:600}
+.guide{max-width:860px;margin:0 auto 34px}.more+.guide{margin-top:44px}.guide .in{font-size:19px;line-height:1.6}.guide h2{font-size:clamp(23px,2.6vw,30px);margin:34px 0 8px}.guide h2.small{font-size:20px}.guide li{margin:7px 0}.guide .lead{font-size:clamp(20px,2.2vw,24px);line-height:1.45;font-weight:600}.guide table{font-size:17px;line-height:1.4}.guide .in a:not(.btn){color:#0f4f7d}
+.more .note{text-align:center;color:#f3e7c4;margin:-6px 0 14px}.toc{list-style:none;padding:0}.toc li{margin:16px 0;font-size:20px}.toc small{display:block;font-size:16px;color:var(--soft);line-height:1.4}
+@media(max-width:600px){.guide .in{font-size:17.5px}.guide thead{display:none}.guide tr{display:block;border-top:2px dashed #b9ab88;padding:8px 0}.guide td{display:block;border:0;padding:2px 0}.guide td:first-child{font-weight:600}.guide td:not(:first-child)::before{content:attr(data-h) ": ";color:var(--soft)}}
+.sign a{color:#2af0f0;white-space:nowrap}
+@media(max-width:480px){.task a:nth-child(4){display:none}}
 ''')
     get = lambda n: re.search(rf'^const {n}=.*?(?=^(?:const|addEventListener|let|function|//) ?)', src, re.S | re.M)[0]
     canopy = get('canopy').replace("'.task button,.task .brand,.task span'", "'.task a'")
@@ -196,7 +202,7 @@ def front():
     L = ''.join(f'<li><a href="{SITE}decks/{SLUG[b["id"]]}/">{esc(b["name"])}</a>, {ART(kind(b))} {esc(kind(b))} by {esc(b["by"])}. {esc(b["line"])} {esc(b["cost"])}.</li>' for b in B)
     say = re.search(r'<div class="say">(.*?)</div>', src, re.S)[1]
     ns = (f'<!--pages--><noscript><section class="win"><div class="in"><h1>Find your first cyberdeck</h1>{say}'
-          f'<p>The questions need JavaScript. Without it, you can still <a href="{SITE}decks/">see all {len(B)} decks with photos</a>:</p><ul>{L}</ul></div></section></noscript><!--/pages-->')
+          f'<p>The questions need JavaScript. Without it, you can still <a href="{SITE}decks/">see all {len(B)} decks with photos</a> or <a href="{SITE}guides/">read the guides</a>:</p><ul>{L}</ul></div></section></noscript><!--/pages-->')
     s = re.sub(r'<!--pages-->.*?<!--/pages-->', lambda m: ns, src, flags=re.S)
     assert '<!--pages--><noscript>' in s, 'index.html has lost its <!--pages--> markers'
     (ROOT / 'index.html').write_text(s)
@@ -204,9 +210,13 @@ def front():
 
 shutil.rmtree(ROOT / 'decks', ignore_errors=True)
 shared()
+shutil.rmtree(ROOT / 'guides', ignore_errors=True)
 urls = [deck(b) for b in B]
 all_decks()
+sys.dont_write_bytecode = True
+import guides
+guide_urls = guides.build()
 front()
 (ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-    + ''.join(f'  <url><loc>{SITE}{u}</loc><lastmod>{UPDATED}</lastmod></url>\n' for u in ['', 'decks/'] + urls) + '</urlset>\n')
-print(f'{len(urls)} deck pages, 1 list, {len(urls) + 2} addresses in the site map')
+    + ''.join(f'  <url><loc>{SITE}{u}</loc><lastmod>{UPDATED}</lastmod></url>\n' for u in ['', 'decks/'] + guide_urls + urls) + '</urlset>\n')
+print(f'{len(urls)} deck pages, {len(guide_urls)} guide pages, 1 list, {len(urls) + len(guide_urls) + 2} addresses in the site map')
