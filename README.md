@@ -80,9 +80,21 @@ Is one of these yours? If you'd like something changed, or your deck or photo ta
 | Pocket Operator K.O! | teenage engineering | [Thomann](https://www.thomannmusic.com/teenage_engineering_po_33_k_o.htm) | [teenage engineering](https://teenage.engineering/store/po-33) |
 | Badgeware Badger | Pimoroni | [Pimoroni shop](https://shop.pimoroni.com/en-us/products/badger-2350) | [Badgeware](https://badgewa.re/) |
 | ThinkNode M1 | Elecrow | [Elecrow shop](https://www.elecrow.com/thinknode-m1-meshtastic-lora-signal-transceiver-powered-by-nrf52840-with-154-screen-support-gps.html) | [CNX Software](https://www.cnx-software.com/2025/07/07/thinknode-m1-m2-review-getting-started-with-meshtastic/) |
+| Flipper Zero | Flipper Devices | [Flipper shop](https://flipper.net/products/flipper-zero) |  |
+| OUI-SPY | Colonel Panic | [Colonel Panic shop](https://colonelpanic.tech/) | [Hackaday](https://hackaday.com/2025/09/26/detecting-surveillance-cameras-with-the-esp32/) |
+| Flock You | Colonel Panic | [GitHub](https://github.com/colonelpanichacks/flock-you) | [Hackaday](https://hackaday.com/2025/09/26/detecting-surveillance-cameras-with-the-esp32/) |
+| SquachWatch | Talking Sasquach | [GitHub](https://github.com/skizzophrenic/SquachWatch-CYD) | [SquachWatch](https://squachwatch.com/) |
+| Rayhunter | EFF | [GitHub](https://github.com/EFForg/rayhunter) | [EFF](https://www.eff.org/deeplinks/2025/03/meet-rayhunter-new-open-source-tool-eff-detect-cellular-spying) |
+| ATS Mini | Sunnygold | [ATS Mini guide](https://esp32-si4732.github.io/ats-mini/) | [the ATS Mini project on GitHub](https://github.com/esp32-si4732/ats-mini) |
+| HackRF with PortaPack H4M | OpenSourceSDRLab | [OpenSourceSDRLab shop](https://opensourcesdrlab.com/products/h4m-receiver-and-spectrum-analyzer) | [the Mayhem project](https://github.com/portapack-mayhem/mayhem-firmware) |
+| T-Embed CC1101 Plus | LILYGO | [LILYGO shop](https://lilygo.cc/products/t-embed-cc1101-plus) |  |
+| tinySA | Erik Kaashoek | [tinySA guide](https://www.tinysa.org/wiki/) | [CNX Software](https://www.cnx-software.com/2025/12/15/tinysa-is-a-low-cost-handheld-spectrum-analyzer-with-built-in-signal-generator/) |
+| Cardputer Radio Kit | M5Stack | [M5Stack shop](https://shop.m5stack.com/products/cap-cc1101-nfc-for-cardputer) | [M5Stack docs](https://docs.m5stack.com/en/core/Cardputer-Adv) |
+| Lambda Cyberdeck 910 | Cody Tolene | [GitHub](https://github.com/CodyTolene/Lambda-Cyberdeck-910) |  |
+| Pelican Radio Deck | Alexander120311 | [Core Electronics](https://core-electronics.com.au/projects/raspberry-pi-cyberdeck-sdr/) | [Jay Doscher, who designed the panel](https://doscher.com/) |
 
 Fonts: Bagel Fat One, Tektur and Familjen Grotesk, all under the SIL Open Font License.
 
-The front page drawings are plain keyboard characters, typed as text in `index.html`. The layout started as a Linen (linen.ai) design. The six small computers are illustrations, not real decks.
+The front page drawings are plain keyboard characters, typed as text in `index.html`. The layout started as a Linen (linen.ai) design. The seven small computers are illustrations, not real decks.
 
 made with ❤️ by Schlomo

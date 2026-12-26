@@ -21,17 +21,23 @@ plain = lambda t: html.unescape(str(t))
 
 # what to call each one: only the ones that are cyberdecks are called cyberdecks
 BY_USE = {'carry': 'cyberdeck', 'write': 'writerDeck', 'text': 'off-grid messenger',
-          'music': 'pocket music machine', 'games': 'handheld game machine', 'learn': 'cyberdeck'}
+          'music': 'pocket music machine', 'games': 'handheld game machine', 'learn': 'cyberdeck', 'rf': 'radio explorer'}
 KIND = {'crow': 'laptop kit for a Raspberry Pi', 'pico': 'handheld computer kit', 'iie': 'tiny computer build',
         'mac': 'tiny computer build', 'adabox': 'tiny computer kit', 'badger': 'programmable badge',
         'tufty': 'programmable badge', 'pi400': 'keyboard computer', 'adv': 'pocket computer', 'bumble': 'cyberdeck',
         'tulip': 'music computer', 'zyn': 'stage synth kit', 'nts1': 'synth kit', 'sette': 'pocket synth',
         'glide': 'pocket synth', 'chris': 'music cyberdeck', 'steam': 'Steam Deck laptop case', 'tackle': 'cyberdeck',
-        'm1': 'off-grid radio', 'wio': 'off-grid radio'}
+        'm1': 'off-grid radio', 'wio': 'off-grid radio',
+        'flipper': 'pocket radio multi-tool', 'ouispy': 'camera detector', 'flockyou': 'camera detector',
+        'squach': 'camera and tracker detector', 'rayhunter': 'fake cell tower detector', 'ats': 'pocket shortwave radio',
+        'h4m': 'handheld software radio', 'tembed': 'pocket radio multi-tool', 'tinysa': 'spectrum analyzer',
+        'capkit': 'pocket computer with a radio', 'lambda': 'radio cyberdeck', 'sdrdeck': 'radio cyberdeck'}
 GROUPS = [('carry', 'Little computers to carry'), ('text', 'Texting off the grid'), ('write', 'Just for writing'),
-          ('music', 'Making music'), ('games', 'Playing old games'), ('learn', 'Learning Linux, networks and code')]
+          ('music', 'Making music'), ('games', 'Playing old games'), ('learn', 'Learning Linux, networks and code'),
+          ('rf', 'Exploring the RF spectrum')]
 USE = {'write': 'writing', 'text': 'off-grid texting', 'music': 'music', 'games': 'old games',
-       'learn': 'learning Linux and networks', 'carry': 'carrying around'}
+       'learn': 'learning Linux and networks', 'carry': 'carrying around',
+       'rf': 'exploring the RF spectrum'}
 SOLDER = {'no': 'None', 'little': 'A little', 'yes': 'Yes, a lot', 'quiet': "The maker's page doesn't mention any",
           'unk': "We couldn't confirm. Ask before you buy"}
 MAKE = {'build': 'You build it', 'ready': 'Comes ready to use', 'either': 'Little or nothing to put together'}
@@ -123,7 +129,7 @@ def deck(b):
     body = f'''<nav class="crumb" aria-label="Where you are"><a href="../../">First Deck</a> / <a href="../">All decks</a> / <span aria-current="page">{esc(name)}</span></nav>
 <div class="stage">{win(esc(name), f"""<div class="pic"><img src="../../img/{b['id']}.jpg" alt="{esc(name)}, {ART(k)} {esc(k)} by {esc(by)}" width="1000" height="688"><span class="stamp">Photo: {esc(shot)}</span></div>{credit}""")}
 {win('About this deck', f"""<div class="in"><h1>{esc(name)}</h1><p class="kind">{ART(k).capitalize()} {esc(k)} by {esc(by)}</p><p>{esc(b['line'])}</p>{table}<ul class="why">{''.join(f'<li>{esc(g)}</li>' for g in b['good'])}</ul><div class="warn"><b>Know before you buy:</b> {esc(b['check'])}</div></div>""")}</div>
-<div class="below">{win('Parts list', f"""<div class="in"><h2>{esc(name)} parts list</h2><table class="partlist"><thead><tr><th scope="col">Part</th><th scope="col" class="p">Price</th></tr></thead><tbody>{parts}</tbody></table><p class="fine">US dollars. Gathered December 24 and 25, 2026. Some prices are estimates, so check before you buy.</p><p><a class="btn" href="../../#{b['id']}">Tick off the parts you have</a></p></div>""")}
+<div class="below">{win('Parts list', f"""<div class="in"><h2>{esc(name)} parts list</h2><table class="partlist"><thead><tr><th scope="col">Part</th><th scope="col" class="p">Price</th></tr></thead><tbody>{parts}</tbody></table><p class="fine">US dollars. Gathered December 24 to 26, 2026. Some prices are estimates, so check before you buy.</p><p><a class="btn" href="../../#{b['id']}">Tick off the parts you have</a></p></div>""")}
 {win('Not sure?', '<div class="in"><h2 class="small">Is this the one for you?</h2><p>Answer a few questions and see every deck that fits.</p><p><a class="btn" href="../../#questions">Find my deck</a></p></div>')}</div>
 <section class="more"><h2>More decks like this</h2><div>{''.join(card(x, '../../') for x in near[:3])}</div></section>'''
     title = f'{name}: {k}, parts list and cost' if k.lower() not in name.lower() else f'{name}: parts list and cost'
