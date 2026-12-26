@@ -1,5 +1,7 @@
 # First Deck
 
+**[Try First Deck](https://schlomorabinowitz.github.io/first-deck/)**
+
 Find your first deck: a small computer you build yourself. Answer a few questions and get four that suit you, with parts lists.
 
 This is an early draft, shared for opinions.
@@ -7,6 +9,8 @@ This is an early draft, shared for opinions.
 ## Whose decks these are
 
 Every deck and photo belongs to the person or company that made it. This table says who, and where our details came from. Three photos are by someone other than the maker: AlphaSmart Neo (Quinby), AlphaSmart Dana (Gene Wilburn) and Raspberry Pi 400 Kit (Adafruit).
+
+Is one of these yours? If you'd like something changed, or your deck or photo taken down, [open an issue](https://github.com/schlomorabinowitz/first-deck/issues/new) or press "Send us a note" at the bottom of [the site](https://schlomorabinowitz.github.io/first-deck/).
 
 | Deck | Made by | Our source | Found through |
 |---|---|---|---|
@@ -80,3 +84,5 @@ Every deck and photo belongs to the person or company that made it. This table s
 Fonts: Bagel Fat One, Tektur and Familjen Grotesk, all under the SIL Open Font License.
 
 The front page drawings are plain keyboard characters, typed as text in `index.html`. The layout started as a Linen (linen.ai) design. The six small computers are illustrations, not real decks.
+
+made with ❤️ by Schlomo
