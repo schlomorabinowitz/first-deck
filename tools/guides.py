@@ -95,8 +95,7 @@ def build():
     for s, n, t, d, b in GUIDES:
         u = f'guides/{s}/'
         rest = ''.join(f'<li><a href="../{x[0]}/">{x[2]}</a></li>' for x in GUIDES if x[0] != s)
-        nav = f'<nav class="crumb" aria-label="Where you are"><a href="../../">First Deck</a> / <a href="../">Guides</a> / <span aria-current="page">{n}</span></nav>'
-        page(u, t + ' | First Deck', d, nav + b + f'<div class="guide">{win("More guides", f"<div class=in><ul>{rest}</ul></div>")}</div>' + SIGN, [
+        page(u, t + ' | First Deck', d, b + f'<div class="guide">{win("More guides", f"<div class=in><ul>{rest}</ul></div>")}</div>' + SIGN, [
             {'@type': 'Article', 'headline': t, 'description': d, 'url': SITE + u, 'mainEntityOfPage': SITE + u, 'inLanguage': 'en',
              'datePublished': '2026-12-26', 'dateModified': UPDATED, 'author': {'@type': 'Organization', 'name': 'First Deck', 'url': SITE},
              'isPartOf': {'@type': 'WebSite', 'name': 'First Deck', 'url': SITE}},
@@ -104,8 +103,7 @@ def build():
         urls.append(u)
     title, desc = 'Cyberdeck guides for beginners', 'Five short guides: what a cyberdeck is, how to build your first one, decks under $100, decks with no soldering, and decks made from an old phone.'
     toc = '<ul class="toc">' + ''.join(f'<li><a href="{s}/">{t}</a><small>{esc(d)}</small></li>' for s, n, t, d, b in GUIDES) + '</ul>'
-    page('guides/', title + ' | First Deck', desc, '<nav class="crumb" aria-label="Where you are"><a href="../">First Deck</a> / <span aria-current="page">Guides</span></nav>'
-         + art('Guides', title, 'New to this? Start at the top.', toc), [
+    page('guides/', title + ' | First Deck', desc, art('Guides', title, 'New to this? Start at the top.', toc), [
         {'@type': 'CollectionPage', 'name': title, 'url': SITE + 'guides/', 'description': desc, 'dateModified': UPDATED,
          'isPartOf': {'@type': 'WebSite', 'name': 'First Deck', 'url': SITE}},
         crumbs([('First Deck', SITE), ('Guides', SITE + 'guides/')])])

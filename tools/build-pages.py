@@ -126,8 +126,7 @@ def deck(b):
                     + ('price to check' if p[1] is None else f'${p[1]:,.2f}') + '</td></tr>' for p in b['parts'])
     near = [x for x in B if x is not b and x['use'][0] == b['use'][0]]
     near.sort(key=lambda x: (x['make'] != b['make'], not x['ok'], abs((x['lo'] or 999) - (b['lo'] or 999))))
-    body = f'''<nav class="crumb" aria-label="Where you are"><a href="../../">First Deck</a> / <a href="../">All decks</a> / <span aria-current="page">{esc(name)}</span></nav>
-<div class="stage">{win(esc(name), f"""<div class="pic"><img src="../../img/{b['id']}.jpg" alt="{esc(name)}, {ART(k)} {esc(k)} by {esc(by)}" width="1000" height="688"><span class="stamp">Photo: {esc(shot)}</span></div>{credit}""")}
+    body = f'''<div class="stage">{win(esc(name), f"""<div class="pic"><img src="../../img/{b['id']}.jpg" alt="{esc(name)}, {ART(k)} {esc(k)} by {esc(by)}" width="1000" height="688"><span class="stamp">Photo: {esc(shot)}</span></div>{credit}""")}
 {win('About this deck', f"""<div class="in"><h1>{esc(name)}</h1><p class="kind">{ART(k).capitalize()} {esc(k)} by {esc(by)}</p><p>{esc(b['line'])}</p>{table}<ul class="why">{''.join(f'<li>{esc(g)}</li>' for g in b['good'])}</ul><div class="warn"><b>Know before you buy:</b> {esc(b['check'])}</div></div>""")}</div>
 <div class="below">{win('Parts list', f"""<div class="in"><h2>{esc(name)} parts list</h2><table class="partlist"><thead><tr><th scope="col">Part</th><th scope="col" class="p">Price</th></tr></thead><tbody>{parts}</tbody></table><p class="fine">US dollars. Gathered December 24 to 26, 2026. Some prices are estimates, so check before you buy.</p><p><a class="btn" href="../../#{b['id']}">Tick off the parts you have</a></p></div>""")}
 {win('Not sure?', '<div class="in"><h2 class="small">Is this the one for you?</h2><p>Answer a few questions and see every deck that fits.</p><p><a class="btn" href="../../#questions">Find my deck</a></p></div>')}</div>
@@ -156,8 +155,7 @@ def all_decks():
     title = f'All {len(B)} cyberdecks and pocket computers, with parts lists'
     desc = f'{len(B)} cyberdecks, writerDecks, pocket synths, radio gadgets and off-grid messengers for beginners. Each has a photo, a cost, a parts list and a link to its maker.'
     jump = ''.join(f'<a class="btn" href="#{u}">{t}</a>' for u, t in GROUPS)
-    body = f'''<nav class="crumb" aria-label="Where you are"><a href="../">First Deck</a> / <span aria-current="page">All decks</span></nav>
-<section class="top"><h1>All {len(B)} decks</h1><p>A cyberdeck, or deck, is a small computer you build yourself. {n} of these are builds or kits, and {len(B) - n} arrive ready to use. Every one has a parts list and a link to its maker.</p><p>Not sure? <a href="../#questions">Answer a few questions</a> and we will find the ones that fit you.</p><div class="chips">{jump}</div></section>{"".join(out)}'''
+    body = f'''<section class="top"><h1>All {len(B)} decks</h1><p>A cyberdeck, or deck, is a small computer you build yourself. {n} of these are builds or kits, and {len(B) - n} arrive ready to use. Every one has a parts list and a link to its maker.</p><p>Not sure? <a href="../#questions">Answer a few questions</a> and we will find the ones that fit you.</p><div class="chips">{jump}</div></section>{"".join(out)}'''
     page('decks/', title + ' | First Deck', desc, body, [
         {'@type': 'CollectionPage', 'name': title, 'url': SITE + 'decks/', 'description': desc, 'dateModified': UPDATED,
          'isPartOf': {'@type': 'WebSite', 'name': 'First Deck', 'url': SITE},
@@ -173,8 +171,8 @@ def shared():
 /* plain pages: the same look, with links where the finder has buttons */
 .task a,.task .brand{font-family:"Tektur",sans-serif;font-weight:500!important;color:#c9f3ff;padding:8px 10px;min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-decoration-style:dashed;text-decoration-thickness:1px;text-underline-offset:6px}
 .task a.brand{font-size:27px;color:#2af0f0;text-decoration:none}.task a:hover{color:#ffd628}
-.task a:focus-visible,.crumb a:focus-visible,.top a:focus-visible,footer a:focus-visible{outline-color:#ffd628}
-.crumb{color:#c9dcea;background:#052548;width:max-content;max-width:100%;padding:2px 10px 2px 0;margin:0 0 16px;font-size:16px}.crumb a,.top a:not(.btn){color:#2af0f0}
+.task a:focus-visible,.top a:focus-visible,footer a:focus-visible{outline-color:#ffd628}
+.top a:not(.btn){color:#2af0f0}
 .top{text-align:center;color:#f3e7c4}.top p{max-width:640px;margin:12px auto}
 .kind{font-weight:600}.in h1{font-size:clamp(34px,4.4vw,54px)}
 .btn{display:inline-block;border:2px dashed var(--ink);background:#f3ecdb;color:var(--ink);padding:10px 20px;min-height:44px;text-decoration:none;font-weight:600}.btn:hover{background:#ffd60a}
