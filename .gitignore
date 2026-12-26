@@ -1,0 +1,5 @@
+# pictures and lists the checks leave behind
+/*.png
+!/apple-touch-icon.png
+!/favicon.png
+/links.txt
