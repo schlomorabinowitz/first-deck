@@ -190,7 +190,7 @@ table{border-collapse:collapse;width:100%;margin:14px 0}th,td{text-align:left;ve
 @media(max-width:480px){.task a:nth-child(4){display:none}}
 ''')
     get = lambda n: re.search(rf'^const {n}=.*?(?=^(?:const|addEventListener|let|function|//) ?)', src, re.S | re.M)[0]
-    canopy = get('canopy').replace("'.task button,.task .brand,.task span'", "'.task a'")
+    canopy = get('canopy').replace("'.task button,.task a,.task .brand,.task span'", "'.task a'")
     assert '.task a' in canopy
     (ROOT / 'site.js').write_text(get('typeFrame') + canopy + '''addEventListener('resize',canopy);document.fonts.ready.then(canopy);canopy();
 const frames=new ResizeObserver(l=>l.forEach(o=>typeFrame(o.target)));document.querySelectorAll('.win').forEach(w=>{typeFrame(w);frames.observe(w)});

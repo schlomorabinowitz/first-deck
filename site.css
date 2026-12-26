@@ -77,7 +77,7 @@ ul.why{list-style:none;padding:0}.why li{padding-left:24px;position:relative}.wh
 /* menu */
 .task{position:static;width:auto;max-width:1320px;margin:0 auto;padding:14px 24px 0;background:none;box-shadow:none;border-radius:0;gap:6px}
 .task button,.task .brand{font-family:"Tektur",sans-serif;font-weight:500!important;color:#c9f3ff;padding:8px 10px;border-radius:0;text-decoration:underline;text-decoration-style:dashed;text-decoration-thickness:1px;text-underline-offset:6px}.task .brand{font-size:27px;color:#2af0f0;text-decoration:none;text-transform:uppercase;letter-spacing:.02em}.task button:hover:not(:disabled){box-shadow:none;transform:none;color:#ffd628}.task span{margin-left:auto;color:#c9dcea;font-family:"Tektur",sans-serif;padding-right:0}
-.task button:focus-visible,.home button:focus-visible,#app>section>p button:focus-visible{outline-color:#ffd628}
+.task a{font-family:"Tektur",sans-serif;font-weight:500;color:#c9f3ff;padding:8px 10px;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap;text-decoration:underline;text-decoration-style:dashed;text-decoration-thickness:1px;text-underline-offset:6px}.task a:hover{color:#ffd628}.task a:focus-visible,.task button:focus-visible,.home button:focus-visible,#app>section>p button:focus-visible{outline-color:#ffd628}
 #app:empty{min-height:100vh}#app>section>h1,#app>section>p{color:#f3e7c4}#app>section>p .link{color:#2af0f0}
 /* front page */
 .home{max-width:1320px;margin:-22px auto 0}
@@ -154,6 +154,7 @@ ul.why{list-style:none;padding:0}.why li{padding-left:24px;position:relative}.wh
 .dawn.up{bottom:auto;top:0}body{padding-top:48px}.task,#app{position:relative;z-index:1}
 @media(max-width:820px){body{padding-top:44px}}
 @media print{body{padding-top:0}}
+@media(max-width:374px){.task{gap:0;padding:8px 8px 0}.task button,.task a{font-size:15px;padding:8px 5px;white-space:nowrap}.task .brand{font-size:20px}}
 /* plain pages: the same look, with links where the finder has buttons */
 .task a,.task .brand{font-family:"Tektur",sans-serif;font-weight:500!important;color:#c9f3ff;padding:8px 10px;min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-decoration-style:dashed;text-decoration-thickness:1px;text-underline-offset:6px}
 .task a.brand{font-size:27px;color:#2af0f0;text-decoration:none}.task a:hover{color:#ffd628}
