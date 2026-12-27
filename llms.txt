@@ -1,0 +1,35 @@
+# First Deck
+
+> Find your first cyberdeck: answer a few questions, see the decks that fit, and get the parts list.
+
+A cyberdeck, or deck, is a small computer you build yourself. First Deck helps beginners choose a first one they can finish. It is free, and an early draft, shared for opinions.
+
+## How it works
+
+It asks what you want the deck for, whether you want to build it, what you can spend, what parts you already have and whether you would solder. Then it suggests decks that suit you, each with what it costs and what you need.
+
+There are 78 decks: 47 to build, 26 that come ready to use, and 5 with little or nothing to put together. Uses: carrying around, off-grid texting, writing, music, old games, learning Linux and networks, and exploring the RF spectrum.
+
+## Good to know
+
+- Prices were gathered December 24 to 26, 2026, and some are estimates. Check before you buy.
+- Every deck and photo belongs to its creator. Each deck page names the maker and links to the source. Please credit them, not First Deck.
+
+## Pages
+
+- [Find your deck](https://schlomorabinowitz.github.io/first-deck/): the questions.
+- [All 78 decks](https://schlomorabinowitz.github.io/first-deck/decks/): every deck, each with its own page.
+- [Guides](https://schlomorabinowitz.github.io/first-deck/guides/): the guides below, in one place.
+- [Site map](https://schlomorabinowitz.github.io/first-deck/sitemap.xml)
+
+## Guides
+
+- [What is a cyberdeck? A plain answer, with real examples](https://schlomorabinowitz.github.io/first-deck/guides/what-is-a-cyberdeck/)
+- [How to build your first cyberdeck, step by step](https://schlomorabinowitz.github.io/first-deck/guides/build-your-first-cyberdeck/)
+- [Cyberdecks under $100: what you really get](https://schlomorabinowitz.github.io/first-deck/guides/cyberdecks-under-100/)
+- [Cyberdecks you can build with no soldering](https://schlomorabinowitz.github.io/first-deck/guides/no-soldering/)
+- [How to turn an old phone into a cyberdeck](https://schlomorabinowitz.github.io/first-deck/guides/old-phone-cyberdeck/)
+
+## Who made it
+
+[Oh Come On Dot Org](https://ohcomeon.org/), the website of Schlomo Rabinowitz in Portland, Oregon. To add a deck or fix a mistake, [tell us on GitHub](https://github.com/schlomorabinowitz/first-deck/issues/new/choose).

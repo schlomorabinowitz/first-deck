@@ -5,7 +5,7 @@ The decks live in one place: `const B` in index.html. Run this after changing th
 
     python3 tools/build-pages.py
 
-It rewrites decks/, guides/ (from tools/guides.py), site.css, site.js, sitemap.xml and the no-script list in index.html.
+It rewrites decks/, guides/ (from tools/guides.py), site.css, site.js, sitemap.xml, llms.txt and the no-script list in index.html.
 stats.js (visitor counts) is written by hand; this puts it on every page.
 """
 import hashlib, html, json, pathlib, re, shutil, sys
@@ -218,6 +218,47 @@ def front():
     (ROOT / 'index.html').write_text(s)
 
 
+def for_ai():
+    """llms.txt: a short plain-text guide for AI tools. Counts and the guide list come from the pages."""
+    n = {m: sum(b['make'] == m for b in B) for m in ('build', 'ready', 'either')}
+    L = ''
+    for u in guide_urls[1:]:
+        s = (ROOT / u / 'index.html').read_text()
+        t = html.unescape(re.search('<title>(.*?)</title>', s)[1]).split(' | ')[0]
+        L += f'- [{t}]({SITE}{u})\n'
+    (ROOT / 'llms.txt').write_text(f'''# First Deck
+
+> Find your first cyberdeck: answer a few questions, see the decks that fit, and get the parts list.
+
+A cyberdeck, or deck, is a small computer you build yourself. First Deck helps beginners choose a first one they can finish. It is free, and an early draft, shared for opinions.
+
+## How it works
+
+It asks what you want the deck for, whether you want to build it, what you can spend, what parts you already have and whether you would solder. Then it suggests decks that suit you, each with what it costs and what you need.
+
+There are {len(B)} decks: {n['build']} to build, {n['ready']} that come ready to use, and {n['either']} with little or nothing to put together. Uses: {join([USE[k] for k, _ in GROUPS], ', and').replace(' , and', ', and')}.
+
+## Good to know
+
+- Prices were gathered December 24 to 26, 2026, and some are estimates. Check before you buy.
+- Every deck and photo belongs to its creator. Each deck page names the maker and links to the source. Please credit them, not First Deck.
+
+## Pages
+
+- [Find your deck]({SITE}): the questions.
+- [All {len(B)} decks]({SITE}decks/): every deck, each with its own page.
+- [Guides]({SITE}guides/): the guides below, in one place.
+- [Site map]({SITE}sitemap.xml)
+
+## Guides
+
+{L}
+## Who made it
+
+[Oh Come On Dot Org](https://ohcomeon.org/), the website of Schlomo Rabinowitz in Portland, Oregon. To add a deck or fix a mistake, [tell us on GitHub](https://github.com/schlomorabinowitz/first-deck/issues/new/choose).
+''')
+
+
 shutil.rmtree(ROOT / 'decks', ignore_errors=True)
 shared()
 shutil.rmtree(ROOT / 'guides', ignore_errors=True)
@@ -227,6 +268,7 @@ sys.dont_write_bytecode = True
 import guides
 guide_urls = guides.build()
 front()
+for_ai()
 # pages ask for the shared files by content, so a change is never hidden by a browser's saved copy
 VER = {f: hashlib.md5((ROOT / f).read_bytes()).hexdigest()[:8] for f in ('site.js', 'site.css', 'stats.js')}
 for page in [*(ROOT / 'decks').rglob('index.html'), *(ROOT / 'guides').rglob('index.html')]:
