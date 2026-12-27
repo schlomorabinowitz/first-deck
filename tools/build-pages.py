@@ -6,6 +6,7 @@ The decks live in one place: `const B` in index.html. Run this after changing th
     python3 tools/build-pages.py
 
 It rewrites decks/, guides/ (from tools/guides.py), site.css, site.js, sitemap.xml and the no-script list in index.html.
+stats.js (visitor counts) is written by hand; this puts it on every page.
 """
 import hashlib, html, json, pathlib, re, shutil, sys
 
@@ -103,7 +104,7 @@ def page(path, title, desc, body, data, image='img/share.jpg'):
 <nav class="task noprint"><a class="brand" href="{up}">First Deck</a><a href="{up}decks/">All decks</a><a href="{up}guides/">Guides</a><a href="{up}#questions">Find yours</a></nav>
 <main id="app">{body}</main>
 <footer class="noprint">{foot}</footer>
-<script src="{up}site.js"></script></body></html>
+<script src="{up}site.js"></script><script src="{up}stats.js"></script></body></html>
 '''
     f = ROOT / path / 'index.html'
     f.parent.mkdir(parents=True, exist_ok=True)
@@ -227,9 +228,11 @@ import guides
 guide_urls = guides.build()
 front()
 # pages ask for the shared files by content, so a change is never hidden by a browser's saved copy
-VER = {f: hashlib.md5((ROOT / f).read_bytes()).hexdigest()[:8] for f in ('site.js', 'site.css')}
+VER = {f: hashlib.md5((ROOT / f).read_bytes()).hexdigest()[:8] for f in ('site.js', 'site.css', 'stats.js')}
 for page in [*(ROOT / 'decks').rglob('index.html'), *(ROOT / 'guides').rglob('index.html')]:
-    page.write_text(re.sub(r'(?<=/)(site\.(?:js|css))"', lambda m: f'{m[1]}?v={VER[m[1]]}"', page.read_text()))
+    page.write_text(re.sub(r'(?<=/)(site\.(?:js|css)|stats\.js)"', lambda m: f'{m[1]}?v={VER[m[1]]}"', page.read_text()))
+home = ROOT / 'index.html'
+home.write_text(re.sub(r'stats\.js\?v=\w+', f"stats.js?v={VER['stats.js']}", home.read_text()))
 (ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + ''.join(f'  <url><loc>{SITE}{u}</loc><lastmod>{UPDATED}</lastmod></url>\n' for u in ['', 'decks/'] + guide_urls + urls) + '</urlset>\n')
 print(f'{len(urls)} deck pages, {len(guide_urls)} guide pages, 1 list, {len(urls) + len(guide_urls) + 2} addresses in the site map')

@@ -593,6 +593,8 @@ function count(){const c=$('.count');if(!c||!visits)return;const d=String(visits
 async function visit(){if(location.hostname!=='schlomorabinowitz.github.io')return;let seen=navigator.webdriver;try{seen=seen||sessionStorage.fdv}catch{}
  try{const r=await fetch(`https://abacus.jasoncameron.dev/${seen?'get':'hit'}/schlomorabinowitz-first-deck/visits`,{referrerPolicy:'no-referrer',credentials:'omit'});if(!r.ok)return;visits=+(await r.json()).value||0;try{sessionStorage.fdv=1}catch{}count()}catch{}}
 visit();
+/* visitor stats (stats.js), on the GitHub address only */
+if(location.hostname==='schlomorabinowitz.github.io')document.head.append(Object.assign(document.createElement('script'),{src:'stats.js?v=7da6dd50'}));
 function draw(top=true){frames.disconnect();app.innerHTML={start,q:quiz,deck,decks}[view]();count();document.querySelectorAll('.win').forEach(w=>{typeFrame(w);frames.observe(w)});total();canopy();glow();
  document.title=view==='deck'?`${by(cur).name} by ${by(cur).by} | First Deck`:'First Deck: find your first cyberdeck build';$('#stat').textContent=view==='q'?`${live().length} of ${B.length} decks fit`:`${B.length} decks so far`;if(top){scrollTo(0,0);app.focus({preventScroll:true})}}
 const addr=()=>view==='deck'?cur:view==='decks'?flt==='fit'?'fits':'decks':view==='q'?'questions':'start';
