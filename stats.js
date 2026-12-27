@@ -4,6 +4,7 @@
 (function () {
   var CLICKS = [
     [/^https:\/\/schlomorabinowitz\.github\.io\/bread\//, 'click-bread'],
+    [/^https:\/\/ohcomeon\.org\//, 'click-ohcomeon'],
     [/^https:\/\/docs\.google\.com\/forms\//, 'click-send-us-a-note'],
     [/^https?:\/\/(?!schlomorabinowitz\.github\.io\/|docs\.google\.com\/forms\/|skfb\.ly\/|creativecommons\.org\/)/, 'click-to-maker-or-shop'],
   ];
