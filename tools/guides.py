@@ -3,7 +3,7 @@
 Prices, names and counts come from the deck list in index.html, so they change when it does.
 """
 import re
-from __main__ import B, MAKE, SITE, SOLDER, SLUG, UPDATED, card, crumbs, esc, ext, page, plain, src, win
+from __main__ import B, MAKE, SITE, SOLDER, SLUG, UPDATED, bread, card, crumbs, esc, ext, page, plain, src, win
 
 FORM = re.search(r'href="(https://docs.google.com/forms/[^"]+)"', src)[1]
 BY = {b['id']: b for b in B}
@@ -95,7 +95,7 @@ def build():
     for s, n, t, d, b in GUIDES:
         u = f'guides/{s}/'
         rest = ''.join(f'<li><a href="../{x[0]}/">{x[2]}</a></li>' for x in GUIDES if x[0] != s)
-        page(u, t + ' | First Deck', d, b + f'<div class="guide">{win("More guides", f"<div class=in><ul>{rest}</ul></div>")}</div>' + SIGN, [
+        page(u, t + ' | First Deck', d, b + f'<div class="guide">{win("More guides", f"<div class=in><ul>{rest}</ul></div>")}</div><div class="thanks">{bread("../../")}</div>' + SIGN, [
             {'@type': 'Article', 'headline': t, 'description': d, 'url': SITE + u, 'mainEntityOfPage': SITE + u, 'inLanguage': 'en',
              'datePublished': '2026-12-26', 'dateModified': UPDATED, 'author': {'@type': 'Organization', 'name': 'First Deck', 'url': SITE},
              'isPartOf': {'@type': 'WebSite', 'name': 'First Deck', 'url': SITE}},
@@ -103,7 +103,7 @@ def build():
         urls.append(u)
     title, desc = 'Cyberdeck guides for beginners', 'Five short guides: what a cyberdeck is, how to build your first one, decks under $100, decks with no soldering, and decks made from an old phone.'
     toc = '<ul class="toc">' + ''.join(f'<li><a href="{s}/">{t}</a><small>{esc(d)}</small></li>' for s, n, t, d, b in GUIDES) + '</ul>'
-    page('guides/', title + ' | First Deck', desc, art('Guides', title, 'New to this? Start at the top.', toc), [
+    page('guides/', title + ' | First Deck', desc, art('Guides', title, 'New to this? Start at the top.', toc) + f'<div class="thanks">{bread("../")}</div>', [
         {'@type': 'CollectionPage', 'name': title, 'url': SITE + 'guides/', 'description': desc, 'dateModified': UPDATED,
          'isPartOf': {'@type': 'WebSite', 'name': 'First Deck', 'url': SITE}},
         crumbs([('First Deck', SITE), ('Guides', SITE + 'guides/')])])

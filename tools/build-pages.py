@@ -75,6 +75,13 @@ def ext(u, t):
     return f'<a href="{esc(u)}" target="_blank" rel="noopener">{esc(t)}</a>'
 
 
+def bread(up):
+    """The Supported by BREAD box, copied from the finder in index.html so there is one of it to change."""
+    box = re.search(r'<div class="in bread">.*?</div>', src, re.S)[0]
+    home = re.search(r"^const BREAD='(.*?)'", src, re.M)[1]
+    return win('Supported by', box.replace('${BREAD}', home).replace('src="img/', f'loading="lazy" src="{up}img/'))
+
+
 def crumbs(items):
     return {'@type': 'BreadcrumbList', 'itemListElement': [
         {'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': u} for i, (n, u) in enumerate(items)]}
@@ -129,7 +136,7 @@ def deck(b):
     body = f'''<div class="stage">{win(esc(name), f"""<div class="pic"><img src="../../img/{b['id']}.jpg" alt="{esc(name)}, {ART(k)} {esc(k)} by {esc(by)}" width="1000" height="688"><span class="stamp">Photo: {esc(shot)}</span></div>{credit}""")}
 {win('About this deck', f"""<div class="in"><h1>{esc(name)}</h1><p class="kind">{ART(k).capitalize()} {esc(k)} by {esc(by)}</p><p>{esc(b['line'])}</p>{table}<ul class="why">{''.join(f'<li>{esc(g)}</li>' for g in b['good'])}</ul><div class="warn"><b>Know before you buy:</b> {esc(b['check'])}</div></div>""")}</div>
 <div class="below">{win('Parts list', f"""<div class="in"><h2>{esc(name)} parts list</h2><table class="partlist"><thead><tr><th scope="col">Part</th><th scope="col" class="p">Price</th></tr></thead><tbody>{parts}</tbody></table><p class="fine">US dollars. Gathered December 24 to 26, 2026. Some prices are estimates, so check before you buy.</p><p><a class="btn" href="../../#{b['id']}">Tick off the parts you have</a></p></div>""")}
-{win('Not sure?', '<div class="in"><h2 class="small">Is this the one for you?</h2><p>Answer a few questions and see every deck that fits.</p><p><a class="btn" href="../../#questions">Find my deck</a></p></div>')}</div>
+<div class="side">{bread('../../')}{win('Not sure?', '<div class="in"><h2 class="small">Is this the one for you?</h2><p>Answer a few questions and see every deck that fits.</p><p><a class="btn" href="../../#questions">Find my deck</a></p></div>')}</div></div>
 <section class="more"><h2>More decks like this</h2><div>{''.join(card(x, '../../') for x in near[:3])}</div></section>'''
     title = f'{name}: {k}, parts list and cost' if k.lower() not in name.lower() else f'{name}: parts list and cost'
     cost = plain(b['cost'])
@@ -178,7 +185,7 @@ def shared():
 .btn{display:inline-block;border:2px dashed var(--ink);background:#f3ecdb;color:var(--ink);padding:10px 20px;min-height:44px;text-decoration:none;font-weight:600}.btn:hover{background:#ffd60a}
 table{border-collapse:collapse;width:100%;margin:14px 0}th,td{text-align:left;vertical-align:top;padding:9px 8px;border-top:2px dashed #b9ab88}thead th{border-top:0}.facts th{white-space:nowrap;padding-left:0}
 .partlist small{display:block;color:var(--soft);font-size:14px}.partlist .p{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.fine{font-size:15px;color:var(--soft)}
-.more{scroll-margin-top:20px}a.pic{display:block}.more h3 a{color:var(--ink)}
+.side{display:grid;gap:22px}.thanks{max-width:460px;margin:0 auto 34px}.more{scroll-margin-top:20px}a.pic{display:block}.more h3 a{color:var(--ink)}
 .task a{white-space:nowrap}@media(max-width:820px){.task a.brand{font-size:23px}.task a{padding:8px 6px}}@media(max-width:360px){.task{gap:0;padding:8px 8px 0}.task a{font-size:15px;padding:8px 5px}.task a.brand{font-size:20px}}@media(max-width:600px){.facts th{white-space:normal}}
 .sign{max-width:640px;margin:10px auto 34px;padding:0 16px;text-align:center;color:#f3e7c4;font-size:clamp(20px,2.2vw,25px);line-height:1.45;font-weight:600}
 .guide{max-width:860px;margin:0 auto 34px}.more+.guide{margin-top:44px}.guide .in{font-size:19px;line-height:1.6}.guide h2{font-size:clamp(23px,2.6vw,30px);margin:34px 0 8px}.guide h2.small{font-size:20px}.guide li{margin:7px 0}.guide .lead{font-size:clamp(20px,2.2vw,24px);line-height:1.45;font-weight:600}.guide table{font-size:17px;line-height:1.4}.guide .in a:not(.btn){color:#0f4f7d}
